@@ -25,9 +25,9 @@ From that inventory it deterministically generates three artifacts: a reviewable
 
 ## Example output
 
-Four real plugins, visualized by cutaway itself (`--lang en`).
+Five real plugins, visualized by cutaway itself (`--lang en`).
 The last two come from Anthropic's official plugin directory.
-The PNGs are rendered locally from the .excalidraw files.
+The PNGs are rendered locally from the .excalidraw files (duet's is a screenshot of its HTML map).
 Japanese versions of every example live in [docs/examples/ja/](docs/examples/ja/).
 
 ### meiseki (one skill + a PostToolUse hook)
@@ -43,6 +43,15 @@ Sources: [structure YAML](docs/examples/en/structure-meiseki.yaml) /
 
 Sources: [structure YAML](docs/examples/en/structure-cutaway.yaml) /
 [.excalidraw](docs/examples/en/cutaway.excalidraw) / [HTML](docs/examples/en/cutaway.html)
+
+### duet (usage scenarios in the HTML map)
+
+The HTML map lists several usage scenarios (`example_traces`) above the flow. Pick one to highlight its path and show its summary. The screenshot shows the standard run; open the HTML to switch to the Codex launcher, resume, and escalation scenarios.
+
+![duet HTML map with the scenario selector](docs/examples/en/duet.png)
+
+Sources: [structure YAML](docs/examples/en/structure-duet.yaml) /
+[.excalidraw](docs/examples/en/duet.excalidraw) / [HTML](docs/examples/en/duet.html)
 
 ### hookify (official plugin directory, by Anthropic)
 

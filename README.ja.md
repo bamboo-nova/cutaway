@@ -23,9 +23,9 @@ Claude Code プラグイン／Agent Plugins 1.0 の構造を棚卸しするプ�
 
 ## 出力例
 
-cutaway 自身で 4 つの実プラグインを可視化した例（`--lang ja`）。
+cutaway 自身で 5 つの実プラグインを可視化した例（`--lang ja`）。
 後半 2 つは Anthropic の公式プラグインディレクトリから取った。
-PNG は .excalidraw ファイルからローカルで描画したもの。
+PNG は .excalidraw ファイルからローカルで描画したもの（duet のみ HTML 構成図のスクリーンショット）。
 全例の英語版は [docs/examples/en/](docs/examples/en/) にある。
 
 ### meiseki（スキル 1 ＋ PostToolUse フック構成）
@@ -41,6 +41,15 @@ PNG は .excalidraw ファイルからローカルで描画したもの。
 
 元データ: [structure YAML](docs/examples/ja/structure-cutaway.yaml) /
 [.excalidraw](docs/examples/ja/cutaway.excalidraw) / [HTML](docs/examples/ja/cutaway.html)
+
+### duet（HTML 構成図の利用シナリオ切替）
+
+HTML 構成図では、フローの上に複数の利用シナリオ（`example_traces`）が並ぶ。選んだシナリオの経路が強調され、その概要が表示される。スクリーンショットは通常フロー。HTML を開くと、Codex CLI からの起動・中断からの再開・エスカレーションに切り替えられる。
+
+![duet の HTML 構成図（利用シナリオ切替）](docs/examples/ja/duet.png)
+
+元データ: [structure YAML](docs/examples/ja/structure-duet.yaml) /
+[.excalidraw](docs/examples/ja/duet.excalidraw) / [HTML](docs/examples/ja/duet.html)
 
 ### hookify（公式ディレクトリ・Anthropic 製）
 

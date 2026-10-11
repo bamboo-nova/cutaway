@@ -1,0 +1,162 @@
+schema: plugin-structure/v1.1
+ontology: claude-plugin/v1
+dialect: claude-code
+lang: ja
+title: "duet プラグイン構成図"
+generated:
+  by: extract.py/1.1
+  at: "2026-09-28T01:30:00+00:00"
+  environment: claude-code-dirscan
+  source_root: "/Users/yukihiro-su/Desktop/Otameshi/workspace/practices/duet"
+plugin:
+  name: duet  # provenance: manifest
+  version: 1.2.0
+  overview: "Claude Code(計画・コードレビュー)と Codex(計画検証・実装)を役割固定で協調させ、要件確定から実装までを承認ゲート付きループで進める開発パイプライン。"
+note: "状態は対象リポジトリの .duet/(state.json ほか)に永続化され、中断からの再開に対応。git 操作はプラグインは行わない。PreToolUse フックが承認ゲート間の定型操作(.duet/ 配下の書き込み・ADR 書き出し・codex-run.sh 経由の Codex 実行・herdr 通知)だけを自動許可し、それ以外は通常の許可フローに落とす。HERDR_ENV=1(herdr ペイン内)では承認待ち・エスカレーション・完了時にデスクトップ通知を出す。"
+components:
+  skills:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - id: duet
+        role: orchestrator
+        description: "6フェーズ(要件確定 → 計画 → Sol 検証ループ → ADR → サブゴール実装 → 報告)を進める本体。Sol の役割は常に codex exec 子プロセス、cc の役割は Claude 起動時は自セッション・Codex 起動時は claude -p。"
+        pipeline_order: null
+        note: "検証・実装の合格規約は共通(severity 付き verdict JSON、high ゼロで合格、最大3ループでエスカレーション)。承認ゲート①②とエスカレーション以外は無人で進む。"
+        uses:
+          mcp: {}
+          agents: []
+          scripts: [".agents/skills/duet/scripts/codex-run.sh"]
+        provenance: dirscan
+  agents:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  hooks:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - event: PreToolUse
+        matcher: "Bash|Write|Edit|MultiEdit"
+        type: command
+        command: "scripts/duet-permission-hook.sh — 承認ゲート間の定型操作だけを自動許可(.duet/ 書き込み・ADR 書き出し・codex-run.sh・mkdir .duet・herdr 通知)"
+        provenance: dirscan
+  commands:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  mcp_servers:
+    visibility: verified_empty
+    provenance: manifest
+    items: []
+  lsp_servers:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  monitors:
+    visibility: verified_empty
+    provenance: manifest
+    items: []
+  scripts:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - file: scripts/duet-permission-hook.sh
+        note: "PreToolUse フック本体。; | ` $( < > を含むコマンドには判断を出さず、&& 区切りは 1 つずつ検査。DUET_HOOK_DISABLE=1 で無効化"
+        provenance: dirscan
+      - file: ".agents/skills/duet/scripts/codex-run.sh"
+        note: "Codex 起動の単一入口。verify(読み取り専用+verdict.schema.json 強制)/ impl(workspace-write+ネットワーク)。--resume で同一スレッド継続、thread id を stdout に返す"
+        provenance: dirscan
+  data_references:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - file: ".agents/skills/duet/references/counterpart-cli.md"
+        kind: "お作法"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/interview-template.md"
+        kind: "テンプレート"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/verdict-schema.md"
+        kind: "スキーマ"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/verdict.schema.json"
+        kind: "スキーマ"
+        provenance: dirscan
+      - file: ".codex-plugin/plugin.json"
+        kind: "設定"
+        note: "Codex CLI 対応マニフェスト"
+        provenance: dirscan
+flow:
+  lanes:
+    - { id: plan-loop, label: "計画づくり(フェーズ1-4)— 起動元インタビュー → cc 計画 → Sol 検証 → ADR" }
+    - { id: impl-loop, label: "実装(フェーズ5-6)— サブゴール単位で Sol 実装 → cc レビュー" }
+  placement:
+    - { ref: goal-input, lane: plan-loop, col: 0, kind: data, desc: "ユーザーの開発要望" }
+    - { ref: duet, lane: plan-loop, col: 1 }
+    - { ref: requirements-md, lane: plan-loop, col: 2, kind: artifact, desc: ".duet/requirements.md — ラウンド制インタビューで確定(承認ゲート①)" }
+    - { ref: plan-md, lane: plan-loop, col: 3, kind: artifact, desc: ".duet/plan.md — cc がサブゴール分解、検証履歴を追記" }
+    - { ref: verdict-json, lane: plan-loop, col: 4, kind: artifact, desc: "verification-<n>.json — Sol が個別+全体整合性を検証(resume 継続)" }
+    - { ref: adr-md, lane: plan-loop, col: 5, kind: artifact, desc: "adr-*.md — 承認ゲート②で確定した計画をリポジトリルートへ書き出し" }
+    - { ref: impl-diff, lane: impl-loop, col: 0, kind: artifact, desc: "サブゴール実装 — Sol / workspace-write + ネットワーク許可" }
+    - { ref: review-json, lane: impl-loop, col: 1, kind: artifact, desc: "review-<SG>-<n>.json — cc レビュー(high ゼロで合格)" }
+    - { ref: final-report, lane: impl-loop, col: 2, kind: artifact, desc: "完了報告 — 残指摘・確認手順・git はユーザーに委ねる" }
+  edges:
+    - { from: goal-input, to: duet }
+    - { from: duet, to: requirements-md }
+    - { from: requirements-md, to: plan-md }
+    - { from: plan-md, to: verdict-json }
+    - { from: verdict-json, to: plan-md, type: ref, label: "指摘反映(high ゼロ or 最大3ループ)" }
+    - { from: verdict-json, to: adr-md }
+    - { from: adr-md, to: impl-diff, label: "サブゴール順に実装" }
+    - { from: impl-diff, to: review-json }
+    - { from: review-json, to: impl-diff, type: ref, label: "resume で修正(最大3回)" }
+    - { from: review-json, to: final-report }
+  zones:
+    - { cols: [0, 2], label: "フェーズ1: 要件確定" }
+    - { cols: [3, 4], label: "フェーズ2-3: 計画と検証ループ" }
+    - { cols: [5, 5], label: "フェーズ4: ADR" }
+example_traces:
+  - id: full
+    label: "通常フロー(Claude Code から起動)"
+    summary: "もっとも一般的な使い方。要件確定から実装・報告まで 6 フェーズを一気に進める。人が判断するのは承認ゲート①②とエスカレーションのときだけで、その間はフックが定型操作を自動許可して無人で進む。"
+    steps:
+      - { actor: user, kind: user, text: "「ログイン機能を追加したい」→ /duet 起動", node: goal-input }
+      - { actor: duet, kind: orchestrator, text: "interview-template.md に沿ってラウンド制で要件を確定し requirements.md へ(承認ゲート①)", node: requirements-md }
+      - { actor: duet, kind: orchestrator, text: "cc として自セッションで plan.md を作成(サブゴール分解)", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "各サブゴールと全体整合性を検証し verdict JSON を返す(verdict.schema.json で形式を強制)", node: verdict-json }
+      - { actor: duet, kind: orchestrator, text: "指摘を plan.md に反映。high ゼロまたは3ループで残指摘と共に承認ゲート②へ", node: plan-md }
+      - { actor: duet, kind: orchestrator, text: "収束した計画を adr-*.md としてリポジトリルートへ書き出す", node: adr-md }
+      - { actor: "codex-run.sh impl", kind: script, text: "サブゴールを実装(workspace-write+net)。thread_id を state.json に保存", node: impl-diff }
+      - { actor: "cc レビュー", kind: gate, text: "verdict 規約で審査。high ゼロで合格、不合格は resume で同一セッションに修正させる(最大3回)", node: review-json }
+      - { actor: duet, kind: orchestrator, text: "全サブゴール done で完了報告(残指摘・動作確認手順・コミットはユーザー)", node: final-report }
+  - id: codex-launcher
+    label: "Codex CLI から起動"
+    summary: "起動元が Codex のときも役割は変わらない。オーケストレーションとインタビューは Codex 側のセッションが担い、Claude Code の役割(計画作成とレビュー)は claude -p の子プロセスに委譲する。Codex の役割は常に codex exec の子プロセス。"
+    steps:
+      - { actor: user, kind: user, text: "Codex CLI で duet スキルを起動", node: goal-input }
+      - { actor: "duet (Codex)", kind: orchestrator, text: "ラウンド制インタビューで requirements.md を確定(承認ゲート①)", node: requirements-md }
+      - { actor: "claude -p", kind: script, text: "Claude Code の役割として plan.md を作成(counterpart-cli.md の起動コマンド)", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "verdict JSON で計画を検証(起動元に関わらず子プロセス)", node: verdict-json }
+      - { actor: "claude -p", kind: script, text: "指摘を plan.md に反映。収束後に承認ゲート②→ adr-*.md", node: adr-md }
+      - { actor: "codex-run.sh impl", kind: script, text: "サブゴールを実装", node: impl-diff }
+      - { actor: "claude -p", kind: gate, text: "Claude Code の役割としてレビューし review-<SG>-<n>.json を出す", node: review-json }
+      - { actor: "duet (Codex)", kind: orchestrator, text: "完了報告", node: final-report }
+  - id: resume
+    label: "中断からの再開"
+    summary: "state.json が現在のフェーズ・ループ回数・セッション ID を持つので、いつ中断しても安全。次に /duet を起動すると記録されたフェーズから再開し、Codex の同一セッションを --resume で継続する。"
+    steps:
+      - { actor: user, kind: user, text: "検証ループの途中で中断した後、同じリポジトリで /duet を再起動", node: goal-input }
+      - { actor: duet, kind: orchestrator, text: ".duet/state.json を読み、phase=verify・verifyLoop・verifySessionId から進捗を 1 行で報告して再開", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "--resume <verifySessionId> で同一 Codex セッションの検証を継続", node: verdict-json }
+      - { actor: "codex-run.sh verify", kind: script, text: "セッションが見つからなければ新規セッションで再実行し、plan.md の検証履歴を文脈として渡す", node: verdict-json }
+      - { actor: duet, kind: orchestrator, text: "以降は通常フローと同じ(承認ゲート② → ADR → 実装)", node: adr-md }
+  - id: escalation
+    label: "レビューが 3 回で収束しない(エスカレーション)"
+    summary: "実装レビューで high の指摘が 3 ラウンド経っても残る場合、パイプラインは止まって人に判断を返す。残指摘を整形して提示し、HERDR_ENV=1 ならデスクトップ通知も出す。"
+    steps:
+      - { actor: "codex-run.sh impl", kind: script, text: "サブゴール SG2 を実装", node: impl-diff }
+      - { actor: "cc レビュー", kind: gate, text: "review-SG2-1.json に high の指摘 → fix-SG2-1.md を書いて同一セッションへ --resume で差し戻し", node: review-json }
+      - { actor: "codex-run.sh impl", kind: script, text: "修正(2 回目・3 回目も同じ流れ)", node: impl-diff }
+      - { actor: "cc レビュー", kind: gate, text: "3 ラウンド目でも high が残る", node: review-json }
+      - { actor: duet, kind: orchestrator, text: "残指摘を整形して提示し、ユーザーに判断を求める(herdr ペインなら通知)。決定後に次のサブゴールへ進むか中断するかが決まる", node: review-json }

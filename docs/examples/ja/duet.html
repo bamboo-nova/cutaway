@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duet プラグイン構成図</title>
+<script>(function(){try{var t=localStorage.getItem("cutaway-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<style>
+:root{--bg:#ffffff;--fg:#1e1e1e;--muted:#868e96;--sub:#343a40;--border:#adb5bd;--panel:#ffffff;--zone:#adb5bd;--iso:#e03131;--edge:#343a40;--edge-ref:#868e96;--btn:#f1f3f5;--btn-fg:#343a40;--tok:#f08c00;color-scheme:light}
+.role-orchestrator{--stroke:#6741d9;--fill:#d0bfff}
+.role-gate{--stroke:#e8590c;--fill:#ffd8a8}
+.role-generator{--stroke:#1971c2;--fill:#a5d8ff}
+.role-agent{--stroke:#0c8599;--fill:#99e9f2}
+.role-mcp{--stroke:#2f9e44;--fill:#b2f2bb}
+.role-script{--stroke:#9c36b5;--fill:#eebefa}
+.role-data{--stroke:#495057;--fill:#f1f3f5}
+.role-user{--stroke:#495057;--fill:#e9ecef}
+.role-hook{--stroke:#c92a2a;--fill:#ffc9c9}
+.role-collector{--stroke:#1971c2;--fill:#a5d8ff}
+.role-analyzer{--stroke:#1971c2;--fill:#a5d8ff}
+.role-importer{--stroke:#1971c2;--fill:#a5d8ff}
+.role-maintenance{--stroke:#1971c2;--fill:#a5d8ff}
+.role-inventory{--stroke:#1971c2;--fill:#a5d8ff}
+.role-advisor{--stroke:#1971c2;--fill:#a5d8ff}
+.role-recorder{--stroke:#1971c2;--fill:#a5d8ff}
+.role-reporter{--stroke:#1971c2;--fill:#a5d8ff}
+.role-knowledge{--stroke:#748ffc;--fill:#dbe4ff}
+.role-command{--stroke:#1971c2;--fill:#a5d8ff}
+:root[data-theme=dark]{--bg:#0f1115;--fg:#e9ecef;--muted:#8b949e;--sub:#c9d1d9;--border:#3b4048;--panel:#161a20;--zone:#5c636a;--iso:#ff6b6b;--edge:#c9d1d9;--edge-ref:#8b949e;--btn:#21262d;--btn-fg:#e9ecef;--tok:#ffd43b;color-scheme:dark}
+:root[data-theme=dark] .role-orchestrator{--stroke:#b197fc;--fill:#2b1f5c}
+:root[data-theme=dark] .role-gate{--stroke:#ffa94d;--fill:#5c2f0c}
+:root[data-theme=dark] .role-generator{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-agent{--stroke:#66d9e8;--fill:#0b3f47}
+:root[data-theme=dark] .role-mcp{--stroke:#8ce99a;--fill:#1b4d2a}
+:root[data-theme=dark] .role-script{--stroke:#e599f7;--fill:#4a1a5c}
+:root[data-theme=dark] .role-data{--stroke:#ced4da;--fill:#2b2f33}
+:root[data-theme=dark] .role-user{--stroke:#ced4da;--fill:#33373b}
+:root[data-theme=dark] .role-hook{--stroke:#ff8787;--fill:#5c1a1a}
+:root[data-theme=dark] .role-collector{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-analyzer{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-importer{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-maintenance{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-inventory{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-advisor{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-recorder{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-reporter{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-knowledge{--stroke:#91a7ff;--fill:#243063}
+:root[data-theme=dark] .role-command{--stroke:#74c0fc;--fill:#12385c}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#0f1115;--fg:#e9ecef;--muted:#8b949e;--sub:#c9d1d9;--border:#3b4048;--panel:#161a20;--zone:#5c636a;--iso:#ff6b6b;--edge:#c9d1d9;--edge-ref:#8b949e;--btn:#21262d;--btn-fg:#e9ecef;--tok:#ffd43b;color-scheme:dark}
+:root:not([data-theme=light]) .role-orchestrator{--stroke:#b197fc;--fill:#2b1f5c}
+:root:not([data-theme=light]) .role-gate{--stroke:#ffa94d;--fill:#5c2f0c}
+:root:not([data-theme=light]) .role-generator{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-agent{--stroke:#66d9e8;--fill:#0b3f47}
+:root:not([data-theme=light]) .role-mcp{--stroke:#8ce99a;--fill:#1b4d2a}
+:root:not([data-theme=light]) .role-script{--stroke:#e599f7;--fill:#4a1a5c}
+:root:not([data-theme=light]) .role-data{--stroke:#ced4da;--fill:#2b2f33}
+:root:not([data-theme=light]) .role-user{--stroke:#ced4da;--fill:#33373b}
+:root:not([data-theme=light]) .role-hook{--stroke:#ff8787;--fill:#5c1a1a}
+:root:not([data-theme=light]) .role-collector{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-analyzer{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-importer{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-maintenance{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-inventory{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-advisor{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-recorder{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-reporter{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-knowledge{--stroke:#91a7ff;--fill:#243063}
+:root:not([data-theme=light]) .role-command{--stroke:#74c0fc;--fill:#12385c}
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:24px 16px 48px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif;color:var(--fg);background:var(--bg)}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 24px}
+header.top>div{flex:1 1 320px;min-width:0}
+h1{font-size:22px;margin:0 0 4px}
+.meta{color:var(--muted);font-size:12px;margin:2px 0 0}
+.overview{color:var(--sub);font-size:13px;margin:6px 0 0;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:14px 0 0;font-size:12px;color:var(--sub)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:3px;border:1.4px solid var(--stroke);background:var(--fill)}
+.legend .suffix{color:var(--muted)}
+button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--btn);color:var(--btn-fg);cursor:pointer}
+section{margin-top:32px}
+h2{font-size:15px;color:var(--sub);margin:0 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .tools{margin-left:auto;display:flex;gap:6px}
+h2.draft{color:var(--muted);font-weight:normal}
+.hint{color:var(--muted);font-size:11.5px;font-weight:normal}
+.viewport{border:1px solid var(--border);border-radius:8px;background:var(--panel);overflow:hidden;touch-action:none;cursor:grab}
+.viewport.dragging{cursor:grabbing}
+svg[data-flow]{display:block;width:100%;height:auto;max-height:82vh;user-select:none}
+svg text{font-family:inherit;fill:var(--fg)}
+.lane-label{fill:var(--muted);font-size:12.5px}
+.lane-iso{fill:none;stroke:var(--iso);stroke-width:1.5;stroke-dasharray:6 4}
+.lane-iso-label{fill:var(--iso);font-size:12.5px}
+.zone{fill:none;stroke:var(--zone);stroke-width:1;stroke-dasharray:5 4}
+.zone-label{fill:var(--muted);font-size:12.5px}
+.node{cursor:pointer}
+.node .shape{fill:var(--fill);stroke:var(--stroke);stroke-width:2}
+.node.kind-data .shape{stroke-dasharray:6 4}
+.node text{font-size:12.5px;text-anchor:middle}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.4}
+.edge.ref{stroke:var(--edge-ref);stroke-dasharray:6 4}
+.edge-label{font-size:10.5px;fill:var(--sub)}
+.edge-label{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+#m-flow path{fill:var(--edge)}#m-ref path{fill:var(--edge-ref)}
+svg.focus .node:not(.hi),svg.focus .edge:not(.hi),svg.focus .edge-label:not(.hi){opacity:.18}
+.node.hi .shape{stroke-width:3}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.panel{border:1px dashed var(--border);border-radius:8px;padding:12px;background:var(--panel);min-width:0}
+.panel h3{font-size:14px;margin:0 0 10px;color:var(--sub);font-weight:600}
+.chip{border:1.4px solid var(--stroke);background:var(--fill);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.panel .chip+.chip{margin-top:8px}
+.panel .empty{color:var(--muted);font-size:12px;margin:0}
+.trace{list-style:none;padding:0;margin:0;max-width:720px}
+.trace li{position:relative}
+.trace li+li{margin-top:18px}
+.trace li+li::before{content:"";position:absolute;left:24px;top:-18px;height:18px;border-left:1.2px solid var(--edge-ref)}
+.tokens{display:none}
+svg.motion .tokens{display:block}
+.token{fill:var(--tok);opacity:.9}
+.node.off-path .shape{stroke-dasharray:6 4;opacity:.35}
+.node.off-path text{opacity:.45}
+.edge.off-path{stroke-dasharray:6 4;opacity:.35}
+.edge-label.off-path{opacity:.45}
+.edge.on-path{stroke-width:2.2}
+.node.on-path .shape{stroke-width:2.4}
+.token.off{display:none}
+.scenarios{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.scn-title{font-size:12px;color:var(--sub);margin-right:4px}
+.scn-summary{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--tok);background:var(--panel);color:var(--sub);font-size:13px;max-width:80ch}
+.scenario{margin-top:18px;transition:opacity .2s}
+.scenario h3{font-size:14px;margin:0 0 6px;color:var(--sub)}
+.scenario .summary{margin:0 0 10px;color:var(--muted);font-size:12.5px;max-width:80ch}
+.scenario:not(.active){opacity:.55}
+button[aria-pressed=true]{background:var(--tok);color:#1e1e1e;border-color:var(--tok)}
+h2 .tools{align-items:center;flex-wrap:wrap}
+footer{margin-top:40px;color:var(--muted);font-size:11.5px}
+@media (max-width:700px){svg[data-flow]{height:60vh}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>duet プラグイン構成図</h1>
+<p class="meta">形式: Claude Code プラグイン形式</p>
+<p class="overview">概要: Claude Code(計画・コードレビュー)と Codex(計画検証・実装)を役割固定で協調させ、要件確定から実装までを承認ゲート付きループで進める開発パイプライン。</p>
+<p class="meta">状態は対象リポジトリの .duet/(state.json ほか)に永続化され、中断からの再開に対応。git 操作はプラグインは行わない。PreToolUse フックが承認ゲート間の定型操作(.duet/ 配下の書き込み・ADR 書き出し・codex-run.sh 経由の Codex 実行・herdr 通知)だけを自動許可し、それ以外は通常の許可フローに落とす。HERDR_ENV=1(herdr ペイン内)では承認待ち・エスカレーション・完了時にデスクトップ通知を出す。</p>
+</div><button id="theme" type="button">テーマ切替</button></header>
+<ul class="legend"><li>凡例:</li><li class="role-orchestrator"><span class="sw"></span>オーケストレータ</li><li class="role-generator"><span class="sw"></span>スキル</li><li class="role-knowledge"><span class="sw"></span>参照知識スキル</li><li class="role-gate"><span class="sw"></span>ゲート/監査</li><li class="role-agent"><span class="sw"></span>エージェント</li><li class="role-mcp"><span class="sw"></span>MCPサーバー</li><li class="role-script"><span class="sw"></span>スクリプト</li><li class="role-data"><span class="sw"></span>データ/成果物</li><li class="suffix">破線=参照・データ ／ 赤破線枠=隔離境界 ／「不可視」=この環境でソース未マウントのため確認不可（0ではない）</li></ul>
+<section id="flow"><h2>実行フロー（Skills レイヤー）<span class="hint">ノードをクリックで関連を強調 ／ ドラッグで移動 ／ ホイールで拡大縮小</span><span class="tools"><button id="motion" type="button" aria-pressed="false">モーション</button><button id="reset" type="button">表示をリセット</button></span></h2><div class="scenarios" role="group" aria-label="利用シナリオ"><span class="scn-title">利用シナリオ</span><button class="scn" type="button" data-scn="full" aria-pressed="true">通常フロー(Claude Code から起動)</button><button class="scn" type="button" data-scn="codex-launcher" aria-pressed="false">Codex CLI から起動</button><button class="scn" type="button" data-scn="resume" aria-pressed="false">中断からの再開</button><button class="scn" type="button" data-scn="escalation" aria-pressed="false">レビューが 3 回で収束しない(エスカレーション)</button></div><p class="scn-summary" data-scn="full">もっとも一般的な使い方。要件確定から実装・報告まで 6 フェーズを一気に進める。人が判断するのは承認ゲート①②とエスカレーションのときだけで、その間はフックが定型操作を自動許可して無人で進む。</p><p class="scn-summary" data-scn="codex-launcher" hidden>起動元が Codex のときも役割は変わらない。オーケストレーションとインタビューは Codex 側のセッションが担い、Claude Code の役割(計画作成とレビュー)は claude -p の子プロセスに委譲する。Codex の役割は常に codex exec の子プロセス。</p><p class="scn-summary" data-scn="resume" hidden>state.json が現在のフェーズ・ループ回数・セッション ID を持つので、いつ中断しても安全。次に /duet を起動すると記録されたフェーズから再開し、Codex の同一セッションを --resume で継続する。</p><p class="scn-summary" data-scn="escalation" hidden>実装レビューで high の指摘が 3 ラウンド経っても残る場合、パイプラインは止まって人に判断を返す。残指摘を整形して提示し、HERDR_ENV=1 ならデスクトップ通知も出す。</p><div class="viewport"><svg data-flow xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2135 545" preserveAspectRatio="xMinYMin meet" role="img" aria-label="実行フロー（Skills レイヤー）"><defs><marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker><marker id="m-ref" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g id="scene"><text class="lane-label" x="14" y="24">計画づくり(フェーズ1-4)— 起動元インタビュー → cc 計画 → Sol 検証 → ADR</text><text class="lane-label" x="14" y="345">実装(フェーズ5-6)— サブゴール単位で Sol 実装 → cc レビュー</text><rect class="zone" x="30" y="34" width="945" height="239"/><text class="zone-label" x="40" y="52">フェーズ1: 要件確定</text><rect class="zone" x="1046" y="76" width="683" height="197"/><text class="zone-label" x="1056" y="94">フェーズ2-3: 計画と検証ループ</text><rect class="zone" x="1800" y="76" width="305" height="197"/><text class="zone-label" x="1810" y="94">フェーズ4: ADR</text><path id="fe-0" class="edge on-path" data-from="goal-input" data-to="duet" data-paths="full codex-launcher resume" d="M197 160.5 L312 160.5" marker-end="url(#m-flow)"/><path id="fe-1" class="edge on-path" data-from="duet" data-to="requirements-md" data-paths="full codex-launcher resume" d="M575 160.5 L690 160.5" marker-end="url(#m-flow)"/><path id="fe-2" class="edge on-path" data-from="requirements-md" data-to="plan-md" data-paths="full codex-launcher resume" d="M953 160.5 L1068 160.5" marker-end="url(#m-flow)"/><path id="fe-3" class="edge on-path" data-from="plan-md" data-to="verdict-json" data-paths="full codex-launcher resume" d="M1327 172.67 L1442 172.67" marker-end="url(#m-flow)"/><path id="fe-4" class="edge ref on-path" data-from="verdict-json" data-to="plan-md" data-paths="full codex-launcher resume" d="M1442 148.33 L1327 148.33" marker-end="url(#m-ref)"/><path id="fe-5" class="edge on-path" data-from="verdict-json" data-to="adr-md" data-paths="full codex-launcher resume" d="M1707 160.5 L1822 160.5" marker-end="url(#m-flow)"/><path id="fe-6" class="edge on-path" data-from="impl-diff" data-to="review-json" data-paths="full codex-launcher escalation" d="M311 463 L346 463 L346 457.33 L426 457.33" marker-end="url(#m-flow)"/><path id="fe-7" class="edge ref on-path" data-from="review-json" data-to="impl-diff" data-paths="full codex-launcher escalation" d="M426 433 L311 433" marker-end="url(#m-ref)"/><path id="fe-8" class="edge on-path" data-from="review-json" data-to="final-report" data-paths="full codex-launcher" d="M688 445.17 L803 445.17" marker-end="url(#m-flow)"/><path id="fe-9" class="edge on-path" data-from="adr-md" data-to="impl-diff" data-paths="full codex-launcher" d="M1952.5 197 L1952.5 348 L181.5 348 L181.5 403" marker-end="url(#m-flow)"/><g class="node role-data kind-data on-path" data-ref="goal-input" data-paths="full codex-launcher resume"><rect class="shape" x="52" y="132.5" width="145" height="56" rx="8"/><text x="124.5" y="152.06" dominant-baseline="middle"><tspan x="124.5">goal-input</tspan><tspan x="124.5" dy="16.88">ユーザーの開発要望</tspan></text></g><g class="node role-orchestrator kind-orchestrator on-path" data-ref="duet" data-paths="full codex-launcher resume"><rect class="shape" x="312" y="82" width="263" height="157" rx="8"/><text x="443.5" y="101.44" dominant-baseline="middle"><tspan x="443.5">duet</tspan><tspan x="443.5" dy="16.88">6フェーズ(要件確定 → 計画 → Sol</tspan><tspan x="443.5" dy="16.88">検証ループ → ADR → サブゴール実装</tspan><tspan x="443.5" dy="16.88">→ 報告)を進める本体。Sol の役割は</tspan><tspan x="443.5" dy="16.88">常に codex exec 子プロセス、cc の</tspan><tspan x="443.5" dy="16.88">役割は Claude 起動時は自セッション</tspan><tspan x="443.5" dy="16.88">・Codex 起動時は claude -p。</tspan><tspan x="443.5" dy="16.88">Script: codex-run.sh</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="requirements-md" data-paths="full codex-launcher resume"><rect class="shape" x="690" y="124" width="263" height="73" rx="8"/><text x="821.5" y="143.63" dominant-baseline="middle"><tspan x="821.5">requirements-md</tspan><tspan x="821.5" dy="16.88">.duet/requirements.md — ラウン</tspan><tspan x="821.5" dy="16.88">ド制インタビューで確定(承認ゲート①)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="plan-md" data-paths="full codex-launcher resume"><rect class="shape" x="1068" y="124" width="259" height="73" rx="8"/><text x="1197.5" y="143.63" dominant-baseline="middle"><tspan x="1197.5">plan-md</tspan><tspan x="1197.5" dy="16.88">.duet/plan.md — cc がサブゴール</tspan><tspan x="1197.5" dy="16.88">分解、検証履歴を追記</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="verdict-json" data-paths="full codex-launcher resume"><rect class="shape" x="1442" y="124" width="265" height="73" rx="8"/><text x="1574.5" y="143.63" dominant-baseline="middle"><tspan x="1574.5">verdict-json</tspan><tspan x="1574.5" dy="16.88">verification-&lt;n&gt;.json — Sol が</tspan><tspan x="1574.5" dy="16.88">個別+全体整合性を検証(resume 継続)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="adr-md" data-paths="full codex-launcher resume"><rect class="shape" x="1822" y="124" width="261" height="73" rx="8"/><text x="1952.5" y="143.63" dominant-baseline="middle"><tspan x="1952.5">adr-md</tspan><tspan x="1952.5" dy="16.88">adr-*.md — 承認ゲート②で確定した</tspan><tspan x="1952.5" dy="16.88">計画をリポジトリルートへ書き出し</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="impl-diff" data-paths="full codex-launcher escalation"><rect class="shape" x="52" y="403" width="259" height="90" rx="8"/><text x="181.5" y="422.69" dominant-baseline="middle"><tspan x="181.5">impl-diff</tspan><tspan x="181.5" dy="16.88">サブゴール実装 — Sol /</tspan><tspan x="181.5" dy="16.88">workspace-write + ネットワーク許</tspan><tspan x="181.5" dy="16.88">可</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="review-json" data-paths="full codex-launcher escalation"><rect class="shape" x="426" y="408.67" width="262" height="73" rx="8"/><text x="557" y="428.29" dominant-baseline="middle"><tspan x="557">review-json</tspan><tspan x="557" dy="16.88">review-&lt;SG&gt;-&lt;n&gt;.json — cc レビ</tspan><tspan x="557" dy="16.88">ュー(high ゼロで合格)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="final-report" data-paths="full codex-launcher"><rect class="shape" x="803" y="408.67" width="248" height="73" rx="8"/><text x="927" y="428.29" dominant-baseline="middle"><tspan x="927">final-report</tspan><tspan x="927" dy="16.88">完了報告 — 残指摘・確認手順・git</tspan><tspan x="927" dy="16.88">はユーザーに委ねる</tspan></text></g><text class="edge-label on-path" data-from="verdict-json" data-to="plan-md" data-paths="full codex-launcher resume" x="1390.5" y="140.33">指摘反映(high ゼロ or 最大3ループ)</text><text class="edge-label on-path" data-from="review-json" data-to="impl-diff" data-paths="full codex-launcher escalation" x="374.5" y="425">resume で修正(最大3回)</text><text class="edge-label on-path" data-from="adr-md" data-to="impl-diff" data-paths="full codex-launcher" x="1958.5" y="264.5">サブゴール順に実装</text><g class="tokens"><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite"><mpath href="#fe-0" xlink:href="#fe-0"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#fe-1" xlink:href="#fe-1"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0.8s" repeatCount="indefinite"><mpath href="#fe-2" xlink:href="#fe-2"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="1.2s" repeatCount="indefinite"><mpath href="#fe-3" xlink:href="#fe-3"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="1.6s" repeatCount="indefinite"><mpath href="#fe-5" xlink:href="#fe-5"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher escalation"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite"><mpath href="#fe-6" xlink:href="#fe-6"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#fe-8" xlink:href="#fe-8"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher"><animateMotion dur="16.48s" begin="0.8s" repeatCount="indefinite"><mpath href="#fe-9" xlink:href="#fe-9"/></animateMotion></circle></g></g></svg></div></section>
+<section id="inventory"><h2>コンポーネント棚卸し（MECE）</h2><div class="panels">
+<article class="panel" data-panel="skills"><h3>Skills（1）</h3>
+<div class="chip role-orchestrator">duet<br>〔orchestrator〕</div>
+</article>
+<article class="panel" data-panel="agents"><h3>Agents（走査済み・なし）</h3>
+<p class="empty">ディレクトリ/設定を走査した上で存在しない</p>
+</article>
+<article class="panel" data-panel="hooks"><h3>Hooks（1）</h3>
+<div class="chip role-hook">PreToolUse（Bash|Write|Edit|MultiEdit） → command<br>scripts/duet-permission-hook.sh — 承認ゲート間の定型操作だけを自動許可(.duet/ 書き込み・ADR 書き出し・codex-run.sh・mkdir .duet・herdr 通知)</div>
+</article>
+<article class="panel" data-panel="commands"><h3>Commands（走査済み・なし）</h3>
+<p class="empty">ディレクトリ/設定を走査した上で存在しない</p>
+</article>
+<article class="panel" data-panel="mcp_servers"><h3>MCP servers（走査済み・なし）</h3>
+<p class="empty">ディレクトリ/設定を走査した上で存在しない</p>
+</article>
+<article class="panel" data-panel="lsp_servers"><h3>LSP servers（走査済み・なし）</h3>
+<p class="empty">ディレクトリ/設定を走査した上で存在しない</p>
+</article>
+<article class="panel" data-panel="monitors"><h3>Monitors（走査済み・なし）</h3>
+<p class="empty">ディレクトリ/設定を走査した上で存在しない</p>
+</article>
+<article class="panel" data-panel="scripts"><h3>Scripts（2）</h3>
+<div class="chip role-script">scripts/duet-permission-hook.sh<br>PreToolUse フック本体。; | ` $( &lt; &gt; を含むコマンドには判断を出さず、&amp;&amp; 区切りは 1 つずつ検査。DUET_HOOK_DISABLE=1 で無効化</div>
+<div class="chip role-script">.agents/skills/duet/scripts/codex-run.sh<br>Codex 起動の単一入口。verify(読み取り専用+verdict.schema.json 強制)/ impl(workspace-write+ネットワーク)。--resume で同一スレッド継続、thread id を stdout に返す</div>
+</article>
+<article class="panel" data-panel="data_references"><h3>Data / References（5）</h3>
+<div class="chip role-data">.agents/skills/duet/references/counterpart-cli.md〔お作法〕</div>
+<div class="chip role-data">.agents/skills/duet/references/interview-template.md〔テンプレート〕</div>
+<div class="chip role-data">.agents/skills/duet/references/verdict-schema.md〔スキーマ〕</div>
+<div class="chip role-data">.agents/skills/duet/references/verdict.schema.json〔スキーマ〕</div>
+<div class="chip role-data">.codex-plugin/plugin.json〔設定〕<br>Codex CLI 対応マニフェスト</div>
+</article>
+</div></section>
+<section id="trace"><h2>呼び出し例（代表トレース）</h2>
+<section class="scenario active" data-scn="full"><h3>通常フロー(Claude Code から起動)</h3><p class="summary">もっとも一般的な使い方。要件確定から実装・報告まで 6 フェーズを一気に進める。人が判断するのは承認ゲート①②とエスカレーションのときだけで、その間はフックが定型操作を自動許可して無人で進む。</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. 〔user〕 「ログイン機能を追加したい」→ /duet 起動</div></li>
+<li data-step="2" data-node="requirements-md"><div class="chip role-orchestrator">2. 〔duet〕 interview-template.md に沿ってラウンド制で要件を確定し requirements.md へ(承認ゲート①)</div></li>
+<li data-step="3" data-node="plan-md"><div class="chip role-orchestrator">3. 〔duet〕 cc として自セッションで plan.md を作成(サブゴール分解)</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. 〔codex-run.sh verify〕 各サブゴールと全体整合性を検証し verdict JSON を返す(verdict.schema.json で形式を強制)</div></li>
+<li data-step="5" data-node="plan-md"><div class="chip role-orchestrator">5. 〔duet〕 指摘を plan.md に反映。high ゼロまたは3ループで残指摘と共に承認ゲート②へ</div></li>
+<li data-step="6" data-node="adr-md"><div class="chip role-orchestrator">6. 〔duet〕 収束した計画を adr-*.md としてリポジトリルートへ書き出す</div></li>
+<li data-step="7" data-node="impl-diff"><div class="chip role-script">7. 〔codex-run.sh impl〕 サブゴールを実装(workspace-write+net)。thread_id を state.json に保存</div></li>
+<li data-step="8" data-node="review-json"><div class="chip role-gate">8. 〔cc レビュー〕 verdict 規約で審査。high ゼロで合格、不合格は resume で同一セッションに修正させる(最大3回)</div></li>
+<li data-step="9" data-node="final-report"><div class="chip role-orchestrator">9. 〔duet〕 全サブゴール done で完了報告(残指摘・動作確認手順・コミットはユーザー)</div></li>
+</ol></section>
+<section class="scenario" data-scn="codex-launcher"><h3>Codex CLI から起動</h3><p class="summary">起動元が Codex のときも役割は変わらない。オーケストレーションとインタビューは Codex 側のセッションが担い、Claude Code の役割(計画作成とレビュー)は claude -p の子プロセスに委譲する。Codex の役割は常に codex exec の子プロセス。</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. 〔user〕 Codex CLI で duet スキルを起動</div></li>
+<li data-step="2" data-node="requirements-md"><div class="chip role-orchestrator">2. 〔duet (Codex)〕 ラウンド制インタビューで requirements.md を確定(承認ゲート①)</div></li>
+<li data-step="3" data-node="plan-md"><div class="chip role-script">3. 〔claude -p〕 Claude Code の役割として plan.md を作成(counterpart-cli.md の起動コマンド)</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. 〔codex-run.sh verify〕 verdict JSON で計画を検証(起動元に関わらず子プロセス)</div></li>
+<li data-step="5" data-node="adr-md"><div class="chip role-script">5. 〔claude -p〕 指摘を plan.md に反映。収束後に承認ゲート②→ adr-*.md</div></li>
+<li data-step="6" data-node="impl-diff"><div class="chip role-script">6. 〔codex-run.sh impl〕 サブゴールを実装</div></li>
+<li data-step="7" data-node="review-json"><div class="chip role-gate">7. 〔claude -p〕 Claude Code の役割としてレビューし review-&lt;SG&gt;-&lt;n&gt;.json を出す</div></li>
+<li data-step="8" data-node="final-report"><div class="chip role-orchestrator">8. 〔duet (Codex)〕 完了報告</div></li>
+</ol></section>
+<section class="scenario" data-scn="resume"><h3>中断からの再開</h3><p class="summary">state.json が現在のフェーズ・ループ回数・セッション ID を持つので、いつ中断しても安全。次に /duet を起動すると記録されたフェーズから再開し、Codex の同一セッションを --resume で継続する。</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. 〔user〕 検証ループの途中で中断した後、同じリポジトリで /duet を再起動</div></li>
+<li data-step="2" data-node="plan-md"><div class="chip role-orchestrator">2. 〔duet〕 .duet/state.json を読み、phase=verify・verifyLoop・verifySessionId から進捗を 1 行で報告して再開</div></li>
+<li data-step="3" data-node="verdict-json"><div class="chip role-script">3. 〔codex-run.sh verify〕 --resume &lt;verifySessionId&gt; で同一 Codex セッションの検証を継続</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. 〔codex-run.sh verify〕 セッションが見つからなければ新規セッションで再実行し、plan.md の検証履歴を文脈として渡す</div></li>
+<li data-step="5" data-node="adr-md"><div class="chip role-orchestrator">5. 〔duet〕 以降は通常フローと同じ(承認ゲート② → ADR → 実装)</div></li>
+</ol></section>
+<section class="scenario" data-scn="escalation"><h3>レビューが 3 回で収束しない(エスカレーション)</h3><p class="summary">実装レビューで high の指摘が 3 ラウンド経っても残る場合、パイプラインは止まって人に判断を返す。残指摘を整形して提示し、HERDR_ENV=1 ならデスクトップ通知も出す。</p><ol class="trace">
+<li data-step="1" data-node="impl-diff"><div class="chip role-script">1. 〔codex-run.sh impl〕 サブゴール SG2 を実装</div></li>
+<li data-step="2" data-node="review-json"><div class="chip role-gate">2. 〔cc レビュー〕 review-SG2-1.json に high の指摘 → fix-SG2-1.md を書いて同一セッションへ --resume で差し戻し</div></li>
+<li data-step="3" data-node="impl-diff"><div class="chip role-script">3. 〔codex-run.sh impl〕 修正(2 回目・3 回目も同じ流れ)</div></li>
+<li data-step="4" data-node="review-json"><div class="chip role-gate">4. 〔cc レビュー〕 3 ラウンド目でも high が残る</div></li>
+<li data-step="5" data-node="review-json"><div class="chip role-orchestrator">5. 〔duet〕 残指摘を整形して提示し、ユーザーに判断を求める(herdr ペインなら通知)。決定後に次のサブゴールへ進むか中断するかが決まる</div></li>
+</ol></section>
+</section>
+<footer>cutaway が structure YAML（plugin-structure/v1.1、duet 1.2.0）から決定論的に生成。図は派生物であり、構造の変更は YAML の差分で扱う。</footer>
+<script>(function(){
+var root=document.documentElement,KEY="cutaway-theme";
+var tb=document.getElementById("theme");
+if(tb)tb.addEventListener("click",function(){
+var cur=root.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var next=cur==="dark"?"light":"dark";root.setAttribute("data-theme",next);
+try{localStorage.setItem(KEY,next)}catch(e){}});
+var svg=document.querySelector("svg[data-flow]");if(!svg)return;
+var scene=svg.querySelector("#scene"),vp=svg.parentNode,s=1,tx=0,ty=0;
+var reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function apply(){scene.setAttribute("transform","translate("+tx+" "+ty+") scale("+s+")")}
+function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+svg.addEventListener("wheel",function(e){e.preventDefault();var p=pt(e),k=e.deltaY<0?1.1:1/1.1,ns=Math.min(8,Math.max(0.2,s*k));
+tx=p.x-(p.x-tx)*ns/s;ty=p.y-(p.y-ty)*ns/s;s=ns;apply()},{passive:false});
+var drag=null,moved=false;
+svg.addEventListener("pointerdown",function(e){if(e.button!==0)return;var p=pt(e);drag={x:p.x,y:p.y};moved=false;vp.classList.add("dragging")});
+svg.addEventListener("pointermove",function(e){if(!drag)return;var p=pt(e),dx=p.x-drag.x,dy=p.y-drag.y;
+if(!moved&&Math.abs(dx)+Math.abs(dy)>2){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(err){}}tx+=dx;ty+=dy;drag={x:p.x,y:p.y};apply()});
+function end(){drag=null;vp.classList.remove("dragging")}
+svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+var nodes=[].slice.call(svg.querySelectorAll(".node")),links=[].slice.call(svg.querySelectorAll(".edge,.edge-label"));
+function clear(){svg.classList.remove("focus");nodes.concat(links).forEach(function(el){el.classList.remove("hi")})}
+function focusNode(id){var keep={};keep[id]=1;clear();svg.classList.add("focus");
+links.forEach(function(el){var f=el.getAttribute("data-from"),t=el.getAttribute("data-to");if(f===id||t===id){el.classList.add("hi");keep[f]=1;keep[t]=1}});
+nodes.forEach(function(n){if(keep[n.getAttribute("data-ref")])n.classList.add("hi")})}
+svg.addEventListener("click",function(e){
+if(moved){moved=false;return}
+var g=e.target.closest?e.target.closest(".node"):null;
+if(!g){clear();return}
+focusNode(g.getAttribute("data-ref"))});
+var rb=document.getElementById("reset");if(rb)rb.addEventListener("click",function(){s=1;tx=0;ty=0;apply();clear()});
+var mb=document.getElementById("motion");
+function setMotion(on){svg.classList.toggle("motion",on);if(mb)mb.setAttribute("aria-pressed",on?"true":"false")}
+setMotion(!reduced);
+if(mb)mb.addEventListener("click",function(){setMotion(!svg.classList.contains("motion"))});
+var scnBtns=[].slice.call(document.querySelectorAll(".scenarios .scn"));
+function setScenario(id,empty){
+scnBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-scn")===id?"true":"false")});
+[].slice.call(document.querySelectorAll(".scn-summary")).forEach(function(p){p.hidden=p.getAttribute("data-scn")!==id});
+[].slice.call(document.querySelectorAll(".scenario")).forEach(function(sc){sc.classList.toggle("active",sc.getAttribute("data-scn")===id)});
+[].slice.call(svg.querySelectorAll("[data-paths]")).forEach(function(el){
+var on=(" "+el.getAttribute("data-paths")+" ").indexOf(" "+id+" ")>=0;
+el.classList.toggle("on-path",!empty&&on);el.classList.toggle("off-path",!empty&&!on);
+if(el.classList.contains("token"))el.classList.toggle("off",!empty&&!on)});
+clear()}
+scnBtns.forEach(function(b){b.addEventListener("click",function(){setScenario(b.getAttribute("data-scn"),b.getAttribute("data-empty")==="1")})});
+})();</script>
+</body>
+</html>

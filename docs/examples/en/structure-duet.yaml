@@ -1,0 +1,162 @@
+schema: plugin-structure/v1.1
+ontology: claude-plugin/v1
+dialect: claude-code
+lang: en
+title: "duet plugin structure map"
+generated:
+  by: extract.py/1.1
+  at: "2026-09-28T01:30:00+00:00"
+  environment: claude-code-dirscan
+  source_root: "/Users/yukihiro-su/Desktop/Otameshi/workspace/practices/duet"
+plugin:
+  name: duet  # provenance: manifest
+  version: 1.2.0
+  overview: "A development pipeline that pairs Claude Code (planning and code review) with Codex (plan verification and implementation) in fixed roles, and drives work from requirements to implementation through loops with approval gates."
+note: "State persists in the target repository's .duet/ (state.json and more), so a run can resume after an interruption. The plugin never runs git operations. A PreToolUse hook auto-allows only the routine operations between approval gates (writes under .duet/, ADR export, Codex runs via codex-run.sh, herdr notifications); everything else falls through to the normal permission flow. With HERDR_ENV=1 (inside a herdr pane) it sends desktop notifications on approval waits, escalations and completion."
+components:
+  skills:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - id: duet
+        role: orchestrator
+        description: "The main skill that runs six phases (requirements -> plan -> Sol verification loop -> ADR -> per-subgoal implementation -> report). The Sol role is always a codex exec child process; the cc role is the current session when launched from Claude, or claude -p when launched from Codex."
+        pipeline_order: null
+        note: "Verification and implementation share one pass rule (verdict JSON with severities; zero high findings passes; escalate after at most 3 loops). Apart from approval gates 1 and 2 and escalations, the run proceeds unattended."
+        uses:
+          mcp: {}
+          agents: []
+          scripts: [".agents/skills/duet/scripts/codex-run.sh"]
+        provenance: dirscan
+  agents:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  hooks:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - event: PreToolUse
+        matcher: "Bash|Write|Edit|MultiEdit"
+        type: command
+        command: "scripts/duet-permission-hook.sh — auto-allows only the routine operations between approval gates (.duet/ writes, ADR export, codex-run.sh, mkdir .duet, herdr notifications)"
+        provenance: dirscan
+  commands:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  mcp_servers:
+    visibility: verified_empty
+    provenance: manifest
+    items: []
+  lsp_servers:
+    visibility: verified_empty
+    provenance: dirscan
+    items: []
+  monitors:
+    visibility: verified_empty
+    provenance: manifest
+    items: []
+  scripts:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - file: scripts/duet-permission-hook.sh
+        note: "The PreToolUse hook. Gives no decision for commands containing ; | ` $( < >, and checks && chains one command at a time. DUET_HOOK_DISABLE=1 turns it off"
+        provenance: dirscan
+      - file: ".agents/skills/duet/scripts/codex-run.sh"
+        note: "Single entry point for Codex runs: verify (read-only, verdict.schema.json enforced) / impl (workspace-write + network). --resume continues the same thread; prints the thread id to stdout"
+        provenance: dirscan
+  data_references:
+    visibility: verified
+    provenance: dirscan
+    items:
+      - file: ".agents/skills/duet/references/counterpart-cli.md"
+        kind: "conventions"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/interview-template.md"
+        kind: "template"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/verdict-schema.md"
+        kind: "schema"
+        provenance: dirscan
+      - file: ".agents/skills/duet/references/verdict.schema.json"
+        kind: "schema"
+        provenance: dirscan
+      - file: ".codex-plugin/plugin.json"
+        kind: "config"
+        note: "Codex CLI manifest"
+        provenance: dirscan
+flow:
+  lanes:
+    - { id: plan-loop, label: "Planning (phases 1-4) — launcher interview -> cc plan -> Sol verification -> ADR" }
+    - { id: impl-loop, label: "Implementation (phases 5-6) — per subgoal: Sol implements -> cc reviews" }
+  placement:
+    - { ref: goal-input, lane: plan-loop, col: 0, kind: data, desc: "the user's development request" }
+    - { ref: duet, lane: plan-loop, col: 1 }
+    - { ref: requirements-md, lane: plan-loop, col: 2, kind: artifact, desc: ".duet/requirements.md — settled in round-based interviews (approval gate 1)" }
+    - { ref: plan-md, lane: plan-loop, col: 3, kind: artifact, desc: ".duet/plan.md — cc splits it into subgoals and appends the verification history" }
+    - { ref: verdict-json, lane: plan-loop, col: 4, kind: artifact, desc: "verification-<n>.json — Sol checks each subgoal and overall consistency (resumed session)" }
+    - { ref: adr-md, lane: plan-loop, col: 5, kind: artifact, desc: "adr-*.md — the plan settled at approval gate 2, exported to the repository root" }
+    - { ref: impl-diff, lane: impl-loop, col: 0, kind: artifact, desc: "subgoal implementation — Sol / workspace-write + network allowed" }
+    - { ref: review-json, lane: impl-loop, col: 1, kind: artifact, desc: "review-<SG>-<n>.json — cc review (zero high findings passes)" }
+    - { ref: final-report, lane: impl-loop, col: 2, kind: artifact, desc: "final report — open findings, how to check, git left to the user" }
+  edges:
+    - { from: goal-input, to: duet }
+    - { from: duet, to: requirements-md }
+    - { from: requirements-md, to: plan-md }
+    - { from: plan-md, to: verdict-json }
+    - { from: verdict-json, to: plan-md, type: ref, label: "apply findings (zero high or at most 3 loops)" }
+    - { from: verdict-json, to: adr-md }
+    - { from: adr-md, to: impl-diff, label: "implement subgoals in order" }
+    - { from: impl-diff, to: review-json }
+    - { from: review-json, to: impl-diff, type: ref, label: "fix via resume (at most 3 times)" }
+    - { from: review-json, to: final-report }
+  zones:
+    - { cols: [0, 2], label: "Phase 1: requirements" }
+    - { cols: [3, 4], label: "Phases 2-3: plan and verification loop" }
+    - { cols: [5, 5], label: "Phase 4: ADR" }
+example_traces:
+  - id: full
+    label: "Standard run (launched from Claude Code)"
+    summary: "The most common way to use it: one run through all six phases, from requirements to implementation and report. A person decides only at approval gates 1 and 2 and on escalation; in between, the hook auto-allows routine operations and the run proceeds unattended."
+    steps:
+      - { actor: user, kind: user, text: "\"I want to add a login feature\" -> launch /duet", node: goal-input }
+      - { actor: duet, kind: orchestrator, text: "Settles requirements in rounds following interview-template.md and writes requirements.md (approval gate 1)", node: requirements-md }
+      - { actor: duet, kind: orchestrator, text: "As cc, writes plan.md in the current session (split into subgoals)", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "Verifies each subgoal and overall consistency and returns verdict JSON (format enforced by verdict.schema.json)", node: verdict-json }
+      - { actor: duet, kind: orchestrator, text: "Applies findings to plan.md. On zero high findings, or after 3 loops with the open findings, moves to approval gate 2", node: plan-md }
+      - { actor: duet, kind: orchestrator, text: "Exports the converged plan to the repository root as adr-*.md", node: adr-md }
+      - { actor: "codex-run.sh impl", kind: script, text: "Implements a subgoal (workspace-write + net) and saves thread_id in state.json", node: impl-diff }
+      - { actor: "cc review", kind: gate, text: "Reviews under the verdict rule. Zero high findings passes; otherwise the same session fixes it via resume (at most 3 times)", node: review-json }
+      - { actor: duet, kind: orchestrator, text: "Reports completion once every subgoal is done (open findings, how to check; committing is left to the user)", node: final-report }
+  - id: codex-launcher
+    label: "Launched from Codex CLI"
+    summary: "The roles stay the same when Codex is the launcher. The Codex session handles orchestration and the interview, and the Claude Code role (planning and review) is delegated to a claude -p child process. The Codex role is always a codex exec child process."
+    steps:
+      - { actor: user, kind: user, text: "Launches the duet skill in Codex CLI", node: goal-input }
+      - { actor: "duet (Codex)", kind: orchestrator, text: "Settles requirements.md in round-based interviews (approval gate 1)", node: requirements-md }
+      - { actor: "claude -p", kind: script, text: "Writes plan.md in the Claude Code role (launch command from counterpart-cli.md)", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "Verifies the plan with verdict JSON (a child process regardless of launcher)", node: verdict-json }
+      - { actor: "claude -p", kind: script, text: "Applies findings to plan.md. After convergence: approval gate 2 -> adr-*.md", node: adr-md }
+      - { actor: "codex-run.sh impl", kind: script, text: "Implements the subgoals", node: impl-diff }
+      - { actor: "claude -p", kind: gate, text: "Reviews in the Claude Code role and writes review-<SG>-<n>.json", node: review-json }
+      - { actor: "duet (Codex)", kind: orchestrator, text: "Reports completion", node: final-report }
+  - id: resume
+    label: "Resume after an interruption"
+    summary: "state.json holds the current phase, loop count and session IDs, so stopping at any point is safe. The next /duet launch resumes from the recorded phase and continues the same Codex session with --resume."
+    steps:
+      - { actor: user, kind: user, text: "Interrupted mid verification loop, then relaunches /duet in the same repository", node: goal-input }
+      - { actor: duet, kind: orchestrator, text: "Reads .duet/state.json, reports progress in one line from phase=verify, verifyLoop and verifySessionId, and resumes", node: plan-md }
+      - { actor: "codex-run.sh verify", kind: script, text: "Continues verification in the same Codex session with --resume <verifySessionId>", node: verdict-json }
+      - { actor: "codex-run.sh verify", kind: script, text: "If the session is gone, reruns in a new session and passes the verification history in plan.md as context", node: verdict-json }
+      - { actor: duet, kind: orchestrator, text: "From here on, same as the standard run (approval gate 2 -> ADR -> implementation)", node: adr-md }
+  - id: escalation
+    label: "Review does not converge in 3 rounds (escalation)"
+    summary: "If high findings remain after 3 rounds of implementation review, the pipeline stops and hands the decision back to a person. It presents the open findings, and with HERDR_ENV=1 also sends a desktop notification."
+    steps:
+      - { actor: "codex-run.sh impl", kind: script, text: "Implements subgoal SG2", node: impl-diff }
+      - { actor: "cc review", kind: gate, text: "review-SG2-1.json has a high finding -> writes fix-SG2-1.md and sends it back to the same session with --resume", node: review-json }
+      - { actor: "codex-run.sh impl", kind: script, text: "Fixes it (rounds 2 and 3 follow the same path)", node: impl-diff }
+      - { actor: "cc review", kind: gate, text: "High findings remain after round 3", node: review-json }
+      - { actor: duet, kind: orchestrator, text: "Presents the open findings and asks the user to decide (notifies in a herdr pane). The decision sets whether to move to the next subgoal or stop", node: review-json }

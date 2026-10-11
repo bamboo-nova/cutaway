@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duet plugin structure map</title>
+<script>(function(){try{var t=localStorage.getItem("cutaway-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<style>
+:root{--bg:#ffffff;--fg:#1e1e1e;--muted:#868e96;--sub:#343a40;--border:#adb5bd;--panel:#ffffff;--zone:#adb5bd;--iso:#e03131;--edge:#343a40;--edge-ref:#868e96;--btn:#f1f3f5;--btn-fg:#343a40;--tok:#f08c00;color-scheme:light}
+.role-orchestrator{--stroke:#6741d9;--fill:#d0bfff}
+.role-gate{--stroke:#e8590c;--fill:#ffd8a8}
+.role-generator{--stroke:#1971c2;--fill:#a5d8ff}
+.role-agent{--stroke:#0c8599;--fill:#99e9f2}
+.role-mcp{--stroke:#2f9e44;--fill:#b2f2bb}
+.role-script{--stroke:#9c36b5;--fill:#eebefa}
+.role-data{--stroke:#495057;--fill:#f1f3f5}
+.role-user{--stroke:#495057;--fill:#e9ecef}
+.role-hook{--stroke:#c92a2a;--fill:#ffc9c9}
+.role-collector{--stroke:#1971c2;--fill:#a5d8ff}
+.role-analyzer{--stroke:#1971c2;--fill:#a5d8ff}
+.role-importer{--stroke:#1971c2;--fill:#a5d8ff}
+.role-maintenance{--stroke:#1971c2;--fill:#a5d8ff}
+.role-inventory{--stroke:#1971c2;--fill:#a5d8ff}
+.role-advisor{--stroke:#1971c2;--fill:#a5d8ff}
+.role-recorder{--stroke:#1971c2;--fill:#a5d8ff}
+.role-reporter{--stroke:#1971c2;--fill:#a5d8ff}
+.role-knowledge{--stroke:#748ffc;--fill:#dbe4ff}
+.role-command{--stroke:#1971c2;--fill:#a5d8ff}
+:root[data-theme=dark]{--bg:#0f1115;--fg:#e9ecef;--muted:#8b949e;--sub:#c9d1d9;--border:#3b4048;--panel:#161a20;--zone:#5c636a;--iso:#ff6b6b;--edge:#c9d1d9;--edge-ref:#8b949e;--btn:#21262d;--btn-fg:#e9ecef;--tok:#ffd43b;color-scheme:dark}
+:root[data-theme=dark] .role-orchestrator{--stroke:#b197fc;--fill:#2b1f5c}
+:root[data-theme=dark] .role-gate{--stroke:#ffa94d;--fill:#5c2f0c}
+:root[data-theme=dark] .role-generator{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-agent{--stroke:#66d9e8;--fill:#0b3f47}
+:root[data-theme=dark] .role-mcp{--stroke:#8ce99a;--fill:#1b4d2a}
+:root[data-theme=dark] .role-script{--stroke:#e599f7;--fill:#4a1a5c}
+:root[data-theme=dark] .role-data{--stroke:#ced4da;--fill:#2b2f33}
+:root[data-theme=dark] .role-user{--stroke:#ced4da;--fill:#33373b}
+:root[data-theme=dark] .role-hook{--stroke:#ff8787;--fill:#5c1a1a}
+:root[data-theme=dark] .role-collector{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-analyzer{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-importer{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-maintenance{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-inventory{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-advisor{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-recorder{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-reporter{--stroke:#74c0fc;--fill:#12385c}
+:root[data-theme=dark] .role-knowledge{--stroke:#91a7ff;--fill:#243063}
+:root[data-theme=dark] .role-command{--stroke:#74c0fc;--fill:#12385c}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#0f1115;--fg:#e9ecef;--muted:#8b949e;--sub:#c9d1d9;--border:#3b4048;--panel:#161a20;--zone:#5c636a;--iso:#ff6b6b;--edge:#c9d1d9;--edge-ref:#8b949e;--btn:#21262d;--btn-fg:#e9ecef;--tok:#ffd43b;color-scheme:dark}
+:root:not([data-theme=light]) .role-orchestrator{--stroke:#b197fc;--fill:#2b1f5c}
+:root:not([data-theme=light]) .role-gate{--stroke:#ffa94d;--fill:#5c2f0c}
+:root:not([data-theme=light]) .role-generator{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-agent{--stroke:#66d9e8;--fill:#0b3f47}
+:root:not([data-theme=light]) .role-mcp{--stroke:#8ce99a;--fill:#1b4d2a}
+:root:not([data-theme=light]) .role-script{--stroke:#e599f7;--fill:#4a1a5c}
+:root:not([data-theme=light]) .role-data{--stroke:#ced4da;--fill:#2b2f33}
+:root:not([data-theme=light]) .role-user{--stroke:#ced4da;--fill:#33373b}
+:root:not([data-theme=light]) .role-hook{--stroke:#ff8787;--fill:#5c1a1a}
+:root:not([data-theme=light]) .role-collector{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-analyzer{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-importer{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-maintenance{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-inventory{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-advisor{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-recorder{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-reporter{--stroke:#74c0fc;--fill:#12385c}
+:root:not([data-theme=light]) .role-knowledge{--stroke:#91a7ff;--fill:#243063}
+:root:not([data-theme=light]) .role-command{--stroke:#74c0fc;--fill:#12385c}
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:24px 16px 48px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",sans-serif;color:var(--fg);background:var(--bg)}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 24px}
+header.top>div{flex:1 1 320px;min-width:0}
+h1{font-size:22px;margin:0 0 4px}
+.meta{color:var(--muted);font-size:12px;margin:2px 0 0}
+.overview{color:var(--sub);font-size:13px;margin:6px 0 0;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:14px 0 0;font-size:12px;color:var(--sub)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:3px;border:1.4px solid var(--stroke);background:var(--fill)}
+.legend .suffix{color:var(--muted)}
+button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--btn);color:var(--btn-fg);cursor:pointer}
+section{margin-top:32px}
+h2{font-size:15px;color:var(--sub);margin:0 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .tools{margin-left:auto;display:flex;gap:6px}
+h2.draft{color:var(--muted);font-weight:normal}
+.hint{color:var(--muted);font-size:11.5px;font-weight:normal}
+.viewport{border:1px solid var(--border);border-radius:8px;background:var(--panel);overflow:hidden;touch-action:none;cursor:grab}
+.viewport.dragging{cursor:grabbing}
+svg[data-flow]{display:block;width:100%;height:auto;max-height:82vh;user-select:none}
+svg text{font-family:inherit;fill:var(--fg)}
+.lane-label{fill:var(--muted);font-size:12.5px}
+.lane-iso{fill:none;stroke:var(--iso);stroke-width:1.5;stroke-dasharray:6 4}
+.lane-iso-label{fill:var(--iso);font-size:12.5px}
+.zone{fill:none;stroke:var(--zone);stroke-width:1;stroke-dasharray:5 4}
+.zone-label{fill:var(--muted);font-size:12.5px}
+.node{cursor:pointer}
+.node .shape{fill:var(--fill);stroke:var(--stroke);stroke-width:2}
+.node.kind-data .shape{stroke-dasharray:6 4}
+.node text{font-size:12.5px;text-anchor:middle}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.4}
+.edge.ref{stroke:var(--edge-ref);stroke-dasharray:6 4}
+.edge-label{font-size:10.5px;fill:var(--sub)}
+.edge-label{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+#m-flow path{fill:var(--edge)}#m-ref path{fill:var(--edge-ref)}
+svg.focus .node:not(.hi),svg.focus .edge:not(.hi),svg.focus .edge-label:not(.hi){opacity:.18}
+.node.hi .shape{stroke-width:3}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.panel{border:1px dashed var(--border);border-radius:8px;padding:12px;background:var(--panel);min-width:0}
+.panel h3{font-size:14px;margin:0 0 10px;color:var(--sub);font-weight:600}
+.chip{border:1.4px solid var(--stroke);background:var(--fill);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.panel .chip+.chip{margin-top:8px}
+.panel .empty{color:var(--muted);font-size:12px;margin:0}
+.trace{list-style:none;padding:0;margin:0;max-width:720px}
+.trace li{position:relative}
+.trace li+li{margin-top:18px}
+.trace li+li::before{content:"";position:absolute;left:24px;top:-18px;height:18px;border-left:1.2px solid var(--edge-ref)}
+.tokens{display:none}
+svg.motion .tokens{display:block}
+.token{fill:var(--tok);opacity:.9}
+.node.off-path .shape{stroke-dasharray:6 4;opacity:.35}
+.node.off-path text{opacity:.45}
+.edge.off-path{stroke-dasharray:6 4;opacity:.35}
+.edge-label.off-path{opacity:.45}
+.edge.on-path{stroke-width:2.2}
+.node.on-path .shape{stroke-width:2.4}
+.token.off{display:none}
+.scenarios{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.scn-title{font-size:12px;color:var(--sub);margin-right:4px}
+.scn-summary{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--tok);background:var(--panel);color:var(--sub);font-size:13px;max-width:80ch}
+.scenario{margin-top:18px;transition:opacity .2s}
+.scenario h3{font-size:14px;margin:0 0 6px;color:var(--sub)}
+.scenario .summary{margin:0 0 10px;color:var(--muted);font-size:12.5px;max-width:80ch}
+.scenario:not(.active){opacity:.55}
+button[aria-pressed=true]{background:var(--tok);color:#1e1e1e;border-color:var(--tok)}
+h2 .tools{align-items:center;flex-wrap:wrap}
+footer{margin-top:40px;color:var(--muted);font-size:11.5px}
+@media (max-width:700px){svg[data-flow]{height:60vh}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>duet plugin structure map</h1>
+<p class="meta">Format: Claude Code plugin format</p>
+<p class="overview">Overview: A development pipeline that pairs Claude Code (planning and code review) with Codex (plan verification and implementation) in fixed roles, and drives work from requirements to implementation through loops with approval gates.</p>
+<p class="meta">State persists in the target repository&#39;s .duet/ (state.json and more), so a run can resume after an interruption. The plugin never runs git operations. A PreToolUse hook auto-allows only the routine operations between approval gates (writes under .duet/, ADR export, Codex runs via codex-run.sh, herdr notifications); everything else falls through to the normal permission flow. With HERDR_ENV=1 (inside a herdr pane) it sends desktop notifications on approval waits, escalations and completion.</p>
+</div><button id="theme" type="button">Toggle theme</button></header>
+<ul class="legend"><li>Legend:</li><li class="role-orchestrator"><span class="sw"></span>orchestrator</li><li class="role-generator"><span class="sw"></span>skill</li><li class="role-knowledge"><span class="sw"></span>reference-knowledge skill</li><li class="role-gate"><span class="sw"></span>gate / audit</li><li class="role-agent"><span class="sw"></span>agent</li><li class="role-mcp"><span class="sw"></span>MCP server</li><li class="role-script"><span class="sw"></span>script</li><li class="role-data"><span class="sw"></span>data / artifact</li><li class="suffix">dashed = reference/data | red dashed frame = isolation boundary | &quot;not visible&quot; = source not mounted in this environment, cannot verify (NOT zero)</li></ul>
+<section id="flow"><h2>Execution flow (skills layer)<span class="hint">click a node to highlight its links / drag to pan / wheel to zoom</span><span class="tools"><button id="motion" type="button" aria-pressed="false">Motion</button><button id="reset" type="button">Reset view</button></span></h2><div class="scenarios" role="group" aria-label="Scenarios"><span class="scn-title">Scenarios</span><button class="scn" type="button" data-scn="full" aria-pressed="true">Standard run (launched from Claude Code)</button><button class="scn" type="button" data-scn="codex-launcher" aria-pressed="false">Launched from Codex CLI</button><button class="scn" type="button" data-scn="resume" aria-pressed="false">Resume after an interruption</button><button class="scn" type="button" data-scn="escalation" aria-pressed="false">Review does not converge in 3 rounds (escalation)</button></div><p class="scn-summary" data-scn="full">The most common way to use it: one run through all six phases, from requirements to implementation and report. A person decides only at approval gates 1 and 2 and on escalation; in between, the hook auto-allows routine operations and the run proceeds unattended.</p><p class="scn-summary" data-scn="codex-launcher" hidden>The roles stay the same when Codex is the launcher. The Codex session handles orchestration and the interview, and the Claude Code role (planning and review) is delegated to a claude -p child process. The Codex role is always a codex exec child process.</p><p class="scn-summary" data-scn="resume" hidden>state.json holds the current phase, loop count and session IDs, so stopping at any point is safe. The next /duet launch resumes from the recorded phase and continues the same Codex session with --resume.</p><p class="scn-summary" data-scn="escalation" hidden>If high findings remain after 3 rounds of implementation review, the pipeline stops and hands the decision back to a person. It presents the open findings, and with HERDR_ENV=1 also sends a desktop notification.</p><div class="viewport"><svg data-flow xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2201 630" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Execution flow (skills layer)"><defs><marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker><marker id="m-ref" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g id="scene"><text class="lane-label" x="14" y="24">Planning (phases 1-4) — launcher interview -&gt; cc plan -&gt; Sol verification -&gt; ADR</text><text class="lane-label" x="14" y="430">Implementation (phases 5-6) — per subgoal: Sol implements -&gt; cc reviews</text><rect class="zone" x="30" y="34" width="1047" height="324"/><text class="zone-label" x="40" y="52">Phase 1: requirements</text><rect class="zone" x="1148" y="104.33" width="661" height="253.67"/><text class="zone-label" x="1158" y="122.33">Phases 2-3: plan and verification loop</text><rect class="zone" x="1880" y="112.83" width="291" height="245.17"/><text class="zone-label" x="1890" y="130.83">Phase 4: ADR</text><path id="fe-0" class="edge on-path" data-from="goal-input" data-to="duet" data-paths="full codex-launcher resume" d="M315 203 L430 203" marker-end="url(#m-flow)"/><path id="fe-1" class="edge on-path" data-from="duet" data-to="requirements-md" data-paths="full codex-launcher resume" d="M693 203 L808 203" marker-end="url(#m-flow)"/><path id="fe-2" class="edge on-path" data-from="requirements-md" data-to="plan-md" data-paths="full codex-launcher resume" d="M1055 203 L1170 203" marker-end="url(#m-flow)"/><path id="fe-3" class="edge on-path" data-from="plan-md" data-to="verdict-json" data-paths="full codex-launcher resume" d="M1425 218 L1460 218 L1460 223.67 L1540 223.67" marker-end="url(#m-flow)"/><path id="fe-4" class="edge ref on-path" data-from="verdict-json" data-to="plan-md" data-paths="full codex-launcher resume" d="M1540 188 L1425 188" marker-end="url(#m-ref)"/><path id="fe-5" class="edge on-path" data-from="verdict-json" data-to="adr-md" data-paths="full codex-launcher resume" d="M1787 205.83 L1902 205.83" marker-end="url(#m-flow)"/><path id="fe-6" class="edge on-path" data-from="impl-diff" data-to="review-json" data-paths="full codex-launcher escalation" d="M304 548 L419 548" marker-end="url(#m-flow)"/><path id="fe-7" class="edge ref on-path" data-from="review-json" data-to="impl-diff" data-paths="full codex-launcher escalation" d="M419 518 L304 518" marker-end="url(#m-ref)"/><path id="fe-8" class="edge on-path" data-from="review-json" data-to="final-report" data-paths="full codex-launcher" d="M651 533 L766 533" marker-end="url(#m-flow)"/><path id="fe-9" class="edge on-path" data-from="adr-md" data-to="impl-diff" data-paths="full codex-launcher" d="M2025.5 250.83 L2025.5 433 L178 433 L178 488" marker-end="url(#m-flow)"/><g class="node role-data kind-data on-path" data-ref="goal-input" data-paths="full codex-launcher resume"><rect class="shape" x="52" y="175" width="263" height="56" rx="8"/><text x="183.5" y="194.56" dominant-baseline="middle"><tspan x="183.5">goal-input</tspan><tspan x="183.5" dy="16.88">the user&#39;s development request</tspan></text></g><g class="node role-orchestrator kind-orchestrator on-path" data-ref="duet" data-paths="full codex-launcher resume"><rect class="shape" x="430" y="82" width="263" height="242" rx="8"/><text x="561.5" y="101.75" dominant-baseline="middle"><tspan x="561.5">duet</tspan><tspan x="561.5" dy="16.88">The main skill that runs six</tspan><tspan x="561.5" dy="16.88">phases (requirements -&gt; plan</tspan><tspan x="561.5" dy="16.88">-&gt; Sol verification loop -&gt;</tspan><tspan x="561.5" dy="16.88">ADR -&gt; per-subgoal</tspan><tspan x="561.5" dy="16.88">implementation -&gt; report). The</tspan><tspan x="561.5" dy="16.88">Sol role is always a codex</tspan><tspan x="561.5" dy="16.88">exec child process; the cc</tspan><tspan x="561.5" dy="16.88">role is the current session</tspan><tspan x="561.5" dy="16.88">when launched from Claude, or</tspan><tspan x="561.5" dy="16.88">claude -p when launched from</tspan><tspan x="561.5" dy="16.88">Codex.</tspan><tspan x="561.5" dy="16.88">Script: codex-run.sh</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="requirements-md" data-paths="full codex-launcher resume"><rect class="shape" x="808" y="158" width="247" height="90" rx="8"/><text x="931.5" y="177.69" dominant-baseline="middle"><tspan x="931.5">requirements-md</tspan><tspan x="931.5" dy="16.88">.duet/requirements.md —</tspan><tspan x="931.5" dy="16.88">settled in round-based</tspan><tspan x="931.5" dy="16.88">interviews (approval gate 1)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="plan-md" data-paths="full codex-launcher resume"><rect class="shape" x="1170" y="158" width="255" height="90" rx="8"/><text x="1297.5" y="177.69" dominant-baseline="middle"><tspan x="1297.5">plan-md</tspan><tspan x="1297.5" dy="16.88">.duet/plan.md — cc splits it</tspan><tspan x="1297.5" dy="16.88">into subgoals and appends the</tspan><tspan x="1297.5" dy="16.88">verification history</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="verdict-json" data-paths="full codex-launcher resume"><rect class="shape" x="1540" y="152.33" width="247" height="107" rx="8"/><text x="1663.5" y="172.08" dominant-baseline="middle"><tspan x="1663.5">verdict-json</tspan><tspan x="1663.5" dy="16.88">verification-&lt;n&gt;.json — Sol</tspan><tspan x="1663.5" dy="16.88">checks each subgoal and</tspan><tspan x="1663.5" dy="16.88">overall consistency (resumed</tspan><tspan x="1663.5" dy="16.88">session)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="adr-md" data-paths="full codex-launcher resume"><rect class="shape" x="1902" y="160.83" width="247" height="90" rx="8"/><text x="2025.5" y="180.52" dominant-baseline="middle"><tspan x="2025.5">adr-md</tspan><tspan x="2025.5" dy="16.88">adr-*.md — the plan settled</tspan><tspan x="2025.5" dy="16.88">at approval gate 2, exported</tspan><tspan x="2025.5" dy="16.88">to the repository root</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="impl-diff" data-paths="full codex-launcher escalation"><rect class="shape" x="52" y="488" width="252" height="90" rx="8"/><text x="178" y="507.69" dominant-baseline="middle"><tspan x="178">impl-diff</tspan><tspan x="178" dy="16.88">subgoal implementation — Sol</tspan><tspan x="178" dy="16.88">/ workspace-write + network</tspan><tspan x="178" dy="16.88">allowed</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="review-json" data-paths="full codex-launcher escalation"><rect class="shape" x="419" y="488" width="232" height="90" rx="8"/><text x="535" y="507.69" dominant-baseline="middle"><tspan x="535">review-json</tspan><tspan x="535" dy="16.88">review-&lt;SG&gt;-&lt;n&gt;.json — cc</tspan><tspan x="535" dy="16.88">review (zero high findings</tspan><tspan x="535" dy="16.88">passes)</tspan></text></g><g class="node role-data kind-artifact on-path" data-ref="final-report" data-paths="full codex-launcher"><rect class="shape" x="766" y="488" width="260" height="90" rx="8"/><text x="896" y="507.69" dominant-baseline="middle"><tspan x="896">final-report</tspan><tspan x="896" dy="16.88">final report — open findings,</tspan><tspan x="896" dy="16.88">how to check, git left to the</tspan><tspan x="896" dy="16.88">user</tspan></text></g><text class="edge-label on-path" data-from="verdict-json" data-to="plan-md" data-paths="full codex-launcher resume" x="1488.5" y="180">apply findings (zero high or at most 3 loops)</text><text class="edge-label on-path" data-from="review-json" data-to="impl-diff" data-paths="full codex-launcher escalation" x="367.5" y="510">fix via resume (at most 3 times)</text><text class="edge-label on-path" data-from="adr-md" data-to="impl-diff" data-paths="full codex-launcher" x="2031.5" y="333.92">implement subgoals in order</text><g class="tokens"><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite"><mpath href="#fe-0" xlink:href="#fe-0"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#fe-1" xlink:href="#fe-1"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="0.8s" repeatCount="indefinite"><mpath href="#fe-2" xlink:href="#fe-2"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="1.2s" repeatCount="indefinite"><mpath href="#fe-3" xlink:href="#fe-3"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher resume"><animateMotion dur="1.5s" begin="1.6s" repeatCount="indefinite"><mpath href="#fe-5" xlink:href="#fe-5"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher escalation"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite"><mpath href="#fe-6" xlink:href="#fe-6"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#fe-8" xlink:href="#fe-8"/></animateMotion></circle><circle class="token" r="3.5" data-paths="full codex-launcher"><animateMotion dur="17.37s" begin="0.8s" repeatCount="indefinite"><mpath href="#fe-9" xlink:href="#fe-9"/></animateMotion></circle></g></g></svg></div></section>
+<section id="inventory"><h2>Component inventory (MECE)</h2><div class="panels">
+<article class="panel" data-panel="skills"><h3>Skills (1)</h3>
+<div class="chip role-orchestrator">duet<br>[orchestrator]</div>
+</article>
+<article class="panel" data-panel="agents"><h3>Agents (scanned: none)</h3>
+<p class="empty">directory/config scanned; nothing exists</p>
+</article>
+<article class="panel" data-panel="hooks"><h3>Hooks (1)</h3>
+<div class="chip role-hook">PreToolUse（Bash|Write|Edit|MultiEdit） → command<br>scripts/duet-permission-hook.sh — auto-allows only the routine operations between approval gates (.duet/ writes, ADR export, codex-run.sh, mkdir .duet, herdr notifications)</div>
+</article>
+<article class="panel" data-panel="commands"><h3>Commands (scanned: none)</h3>
+<p class="empty">directory/config scanned; nothing exists</p>
+</article>
+<article class="panel" data-panel="mcp_servers"><h3>MCP servers (scanned: none)</h3>
+<p class="empty">directory/config scanned; nothing exists</p>
+</article>
+<article class="panel" data-panel="lsp_servers"><h3>LSP servers (scanned: none)</h3>
+<p class="empty">directory/config scanned; nothing exists</p>
+</article>
+<article class="panel" data-panel="monitors"><h3>Monitors (scanned: none)</h3>
+<p class="empty">directory/config scanned; nothing exists</p>
+</article>
+<article class="panel" data-panel="scripts"><h3>Scripts (2)</h3>
+<div class="chip role-script">scripts/duet-permission-hook.sh<br>The PreToolUse hook. Gives no decision for commands containing ; | ` $( &lt; &gt;, and checks &amp;&amp; chains one command at a time. DUET_HOOK_DISABLE=1 turns it off</div>
+<div class="chip role-script">.agents/skills/duet/scripts/codex-run.sh<br>Single entry point for Codex runs: verify (read-only, verdict.schema.json enforced) / impl (workspace-write + network). --resume continues the same thread; prints the thread id to stdout</div>
+</article>
+<article class="panel" data-panel="data_references"><h3>Data / References (5)</h3>
+<div class="chip role-data">.agents/skills/duet/references/counterpart-cli.md[conventions]</div>
+<div class="chip role-data">.agents/skills/duet/references/interview-template.md[template]</div>
+<div class="chip role-data">.agents/skills/duet/references/verdict-schema.md[schema]</div>
+<div class="chip role-data">.agents/skills/duet/references/verdict.schema.json[schema]</div>
+<div class="chip role-data">.codex-plugin/plugin.json[config]<br>Codex CLI manifest</div>
+</article>
+</div></section>
+<section id="trace"><h2>Example invocation (representative trace)</h2>
+<section class="scenario active" data-scn="full"><h3>Standard run (launched from Claude Code)</h3><p class="summary">The most common way to use it: one run through all six phases, from requirements to implementation and report. A person decides only at approval gates 1 and 2 and on escalation; in between, the hook auto-allows routine operations and the run proceeds unattended.</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. [user] &quot;I want to add a login feature&quot; -&gt; launch /duet</div></li>
+<li data-step="2" data-node="requirements-md"><div class="chip role-orchestrator">2. [duet] Settles requirements in rounds following interview-template.md and writes requirements.md (approval gate 1)</div></li>
+<li data-step="3" data-node="plan-md"><div class="chip role-orchestrator">3. [duet] As cc, writes plan.md in the current session (split into subgoals)</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. [codex-run.sh verify] Verifies each subgoal and overall consistency and returns verdict JSON (format enforced by verdict.schema.json)</div></li>
+<li data-step="5" data-node="plan-md"><div class="chip role-orchestrator">5. [duet] Applies findings to plan.md. On zero high findings, or after 3 loops with the open findings, moves to approval gate 2</div></li>
+<li data-step="6" data-node="adr-md"><div class="chip role-orchestrator">6. [duet] Exports the converged plan to the repository root as adr-*.md</div></li>
+<li data-step="7" data-node="impl-diff"><div class="chip role-script">7. [codex-run.sh impl] Implements a subgoal (workspace-write + net) and saves thread_id in state.json</div></li>
+<li data-step="8" data-node="review-json"><div class="chip role-gate">8. [cc review] Reviews under the verdict rule. Zero high findings passes; otherwise the same session fixes it via resume (at most 3 times)</div></li>
+<li data-step="9" data-node="final-report"><div class="chip role-orchestrator">9. [duet] Reports completion once every subgoal is done (open findings, how to check; committing is left to the user)</div></li>
+</ol></section>
+<section class="scenario" data-scn="codex-launcher"><h3>Launched from Codex CLI</h3><p class="summary">The roles stay the same when Codex is the launcher. The Codex session handles orchestration and the interview, and the Claude Code role (planning and review) is delegated to a claude -p child process. The Codex role is always a codex exec child process.</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. [user] Launches the duet skill in Codex CLI</div></li>
+<li data-step="2" data-node="requirements-md"><div class="chip role-orchestrator">2. [duet (Codex)] Settles requirements.md in round-based interviews (approval gate 1)</div></li>
+<li data-step="3" data-node="plan-md"><div class="chip role-script">3. [claude -p] Writes plan.md in the Claude Code role (launch command from counterpart-cli.md)</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. [codex-run.sh verify] Verifies the plan with verdict JSON (a child process regardless of launcher)</div></li>
+<li data-step="5" data-node="adr-md"><div class="chip role-script">5. [claude -p] Applies findings to plan.md. After convergence: approval gate 2 -&gt; adr-*.md</div></li>
+<li data-step="6" data-node="impl-diff"><div class="chip role-script">6. [codex-run.sh impl] Implements the subgoals</div></li>
+<li data-step="7" data-node="review-json"><div class="chip role-gate">7. [claude -p] Reviews in the Claude Code role and writes review-&lt;SG&gt;-&lt;n&gt;.json</div></li>
+<li data-step="8" data-node="final-report"><div class="chip role-orchestrator">8. [duet (Codex)] Reports completion</div></li>
+</ol></section>
+<section class="scenario" data-scn="resume"><h3>Resume after an interruption</h3><p class="summary">state.json holds the current phase, loop count and session IDs, so stopping at any point is safe. The next /duet launch resumes from the recorded phase and continues the same Codex session with --resume.</p><ol class="trace">
+<li data-step="1" data-node="goal-input"><div class="chip role-user">1. [user] Interrupted mid verification loop, then relaunches /duet in the same repository</div></li>
+<li data-step="2" data-node="plan-md"><div class="chip role-orchestrator">2. [duet] Reads .duet/state.json, reports progress in one line from phase=verify, verifyLoop and verifySessionId, and resumes</div></li>
+<li data-step="3" data-node="verdict-json"><div class="chip role-script">3. [codex-run.sh verify] Continues verification in the same Codex session with --resume &lt;verifySessionId&gt;</div></li>
+<li data-step="4" data-node="verdict-json"><div class="chip role-script">4. [codex-run.sh verify] If the session is gone, reruns in a new session and passes the verification history in plan.md as context</div></li>
+<li data-step="5" data-node="adr-md"><div class="chip role-orchestrator">5. [duet] From here on, same as the standard run (approval gate 2 -&gt; ADR -&gt; implementation)</div></li>
+</ol></section>
+<section class="scenario" data-scn="escalation"><h3>Review does not converge in 3 rounds (escalation)</h3><p class="summary">If high findings remain after 3 rounds of implementation review, the pipeline stops and hands the decision back to a person. It presents the open findings, and with HERDR_ENV=1 also sends a desktop notification.</p><ol class="trace">
+<li data-step="1" data-node="impl-diff"><div class="chip role-script">1. [codex-run.sh impl] Implements subgoal SG2</div></li>
+<li data-step="2" data-node="review-json"><div class="chip role-gate">2. [cc review] review-SG2-1.json has a high finding -&gt; writes fix-SG2-1.md and sends it back to the same session with --resume</div></li>
+<li data-step="3" data-node="impl-diff"><div class="chip role-script">3. [codex-run.sh impl] Fixes it (rounds 2 and 3 follow the same path)</div></li>
+<li data-step="4" data-node="review-json"><div class="chip role-gate">4. [cc review] High findings remain after round 3</div></li>
+<li data-step="5" data-node="review-json"><div class="chip role-orchestrator">5. [duet] Presents the open findings and asks the user to decide (notifies in a herdr pane). The decision sets whether to move to the next subgoal or stop</div></li>
+</ol></section>
+</section>
+<footer>Generated deterministically by cutaway from the structure YAML (plugin-structure/v1.1, duet 1.2.0). The figure is derived; structural changes are YAML diffs.</footer>
+<script>(function(){
+var root=document.documentElement,KEY="cutaway-theme";
+var tb=document.getElementById("theme");
+if(tb)tb.addEventListener("click",function(){
+var cur=root.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var next=cur==="dark"?"light":"dark";root.setAttribute("data-theme",next);
+try{localStorage.setItem(KEY,next)}catch(e){}});
+var svg=document.querySelector("svg[data-flow]");if(!svg)return;
+var scene=svg.querySelector("#scene"),vp=svg.parentNode,s=1,tx=0,ty=0;
+var reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function apply(){scene.setAttribute("transform","translate("+tx+" "+ty+") scale("+s+")")}
+function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+svg.addEventListener("wheel",function(e){e.preventDefault();var p=pt(e),k=e.deltaY<0?1.1:1/1.1,ns=Math.min(8,Math.max(0.2,s*k));
+tx=p.x-(p.x-tx)*ns/s;ty=p.y-(p.y-ty)*ns/s;s=ns;apply()},{passive:false});
+var drag=null,moved=false;
+svg.addEventListener("pointerdown",function(e){if(e.button!==0)return;var p=pt(e);drag={x:p.x,y:p.y};moved=false;vp.classList.add("dragging")});
+svg.addEventListener("pointermove",function(e){if(!drag)return;var p=pt(e),dx=p.x-drag.x,dy=p.y-drag.y;
+if(!moved&&Math.abs(dx)+Math.abs(dy)>2){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(err){}}tx+=dx;ty+=dy;drag={x:p.x,y:p.y};apply()});
+function end(){drag=null;vp.classList.remove("dragging")}
+svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+var nodes=[].slice.call(svg.querySelectorAll(".node")),links=[].slice.call(svg.querySelectorAll(".edge,.edge-label"));
+function clear(){svg.classList.remove("focus");nodes.concat(links).forEach(function(el){el.classList.remove("hi")})}
+function focusNode(id){var keep={};keep[id]=1;clear();svg.classList.add("focus");
+links.forEach(function(el){var f=el.getAttribute("data-from"),t=el.getAttribute("data-to");if(f===id||t===id){el.classList.add("hi");keep[f]=1;keep[t]=1}});
+nodes.forEach(function(n){if(keep[n.getAttribute("data-ref")])n.classList.add("hi")})}
+svg.addEventListener("click",function(e){
+if(moved){moved=false;return}
+var g=e.target.closest?e.target.closest(".node"):null;
+if(!g){clear();return}
+focusNode(g.getAttribute("data-ref"))});
+var rb=document.getElementById("reset");if(rb)rb.addEventListener("click",function(){s=1;tx=0;ty=0;apply();clear()});
+var mb=document.getElementById("motion");
+function setMotion(on){svg.classList.toggle("motion",on);if(mb)mb.setAttribute("aria-pressed",on?"true":"false")}
+setMotion(!reduced);
+if(mb)mb.addEventListener("click",function(){setMotion(!svg.classList.contains("motion"))});
+var scnBtns=[].slice.call(document.querySelectorAll(".scenarios .scn"));
+function setScenario(id,empty){
+scnBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-scn")===id?"true":"false")});
+[].slice.call(document.querySelectorAll(".scn-summary")).forEach(function(p){p.hidden=p.getAttribute("data-scn")!==id});
+[].slice.call(document.querySelectorAll(".scenario")).forEach(function(sc){sc.classList.toggle("active",sc.getAttribute("data-scn")===id)});
+[].slice.call(svg.querySelectorAll("[data-paths]")).forEach(function(el){
+var on=(" "+el.getAttribute("data-paths")+" ").indexOf(" "+id+" ")>=0;
+el.classList.toggle("on-path",!empty&&on);el.classList.toggle("off-path",!empty&&!on);
+if(el.classList.contains("token"))el.classList.toggle("off",!empty&&!on)});
+clear()}
+scnBtns.forEach(function(b){b.addEventListener("click",function(){setScenario(b.getAttribute("data-scn"),b.getAttribute("data-empty")==="1")})});
+})();</script>
+</body>
+</html>
