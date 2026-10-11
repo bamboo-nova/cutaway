@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Deterministic layer of cutaway (structure YAML -> ELK -> Excalidraw / HTML conversion and validation)",
-  "scripts": { "test": "node test.js" },
+  "scripts": { "test": "node test.js", "render:png": "bash render-png.sh" },
   "dependencies": {
     "elkjs": "^0.9.3",
     "js-yaml": "^4.1.0"

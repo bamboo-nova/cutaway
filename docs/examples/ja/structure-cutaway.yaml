@@ -27,7 +27,7 @@ components:
         uses:
           mcp: {}
           agents: []
-          scripts: [scripts/extract.py, scripts/validate.js, scripts/convert.js]
+          scripts: [scripts/extract.py, scripts/validate.js, scripts/convert.js, scripts/render-png.sh]
         provenance: dirscan
   agents:
     visibility: verified_empty
@@ -65,6 +65,9 @@ components:
         provenance: dirscan
       - file: skills/visualize-plugin/scripts/convert.js
         note: "Layer 3: 正本 YAML を ELK 自動レイアウトで .excalidraw に決定的変換"
+        provenance: dirscan
+      - file: skills/visualize-plugin/scripts/render-png.sh
+        note: "任意: Excalidraw CLI（npx、ローカルブラウザ）で .excalidraw を PNG 化し、図を画像として確認できるようにする"
         provenance: dirscan
   data_references:
     visibility: verified
@@ -118,4 +121,5 @@ example_trace:
   - { actor: validate.js, kind: script, text: "--yaml で TODO 残存・語彙・参照解決を検査", node: structure-yaml }
   - { actor: convert.js, kind: script, text: "ELK 自動レイアウトで .excalidraw を生成（Layer 3）", node: excalidraw-fig }
   - { actor: validate.js, kind: script, text: "バインド座標・はみ出しを検査。再変換のバイト同一で決定性を確認", node: excalidraw-fig }
+  - { actor: render-png.sh, kind: script, text: "Excalidraw CLI で PNG を描画。スキルがそれを読み、文字はみ出しやノード重なりを確認（任意）", node: excalidraw-fig }
   - { actor: user, kind: user, text: "excalidraw.com で目視確認。直したい点は YAML に反映して再変換", node: excalidraw-fig }

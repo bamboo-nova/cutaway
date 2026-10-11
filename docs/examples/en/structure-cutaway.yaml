@@ -27,7 +27,7 @@ components:
         uses:
           mcp: {}
           agents: []
-          scripts: [scripts/extract.py, scripts/validate.js, scripts/convert.js]
+          scripts: [scripts/extract.py, scripts/validate.js, scripts/convert.js, scripts/render-png.sh]
         provenance: dirscan
   agents:
     visibility: verified_empty
@@ -65,6 +65,9 @@ components:
         provenance: dirscan
       - file: skills/visualize-plugin/scripts/convert.js
         note: "Layer 3: deterministically converts the canonical YAML to .excalidraw via ELK auto-layout"
+        provenance: dirscan
+      - file: skills/visualize-plugin/scripts/render-png.sh
+        note: "Optional: renders the .excalidraw to PNG with the Excalidraw CLI (npx, local browser) so the figure can be checked as an image"
         provenance: dirscan
   data_references:
     visibility: verified
@@ -118,4 +121,5 @@ example_trace:
   - { actor: validate.js, kind: script, text: "--yaml checks leftover TODOs, vocabulary and reference resolution", node: structure-yaml }
   - { actor: convert.js, kind: script, text: "generates the .excalidraw with ELK auto-layout (Layer 3)", node: excalidraw-fig }
   - { actor: validate.js, kind: script, text: "checks bound-text coords and overflow; re-conversion confirms byte-identical determinism", node: excalidraw-fig }
+  - { actor: render-png.sh, kind: script, text: "renders a PNG via the Excalidraw CLI; the skill reads it to check text overflow and node overlap (optional)", node: excalidraw-fig }
   - { actor: user, kind: user, text: "opens it at excalidraw.com; fixes go into the YAML and re-convert", node: excalidraw-fig }

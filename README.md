@@ -10,7 +10,7 @@ From that inventory it deterministically generates three artifacts: a reviewable
 ```
 [Layer 1: extract]  plugin sources --(extract.py: dirscan + manifest + SKILL.md close-read)-->
 [Layer 2: canon]    structures/structure-<plugin>.yaml  (plugin-structure/v1.1, reviewed by humans)
-[Layer 3: render]   convert.js (ELK auto-layout) --> out/<plugin>.excalidraw (polish at excalidraw.com) + out/<plugin>.html (open in a browser)
+[Layer 3: render]   convert.js (ELK auto-layout) --> out/<plugin>.excalidraw (polish at excalidraw.com) + out/<plugin>.html (open in a browser) + out/<plugin>.png (optional, Excalidraw CLI)
 ```
 
 - **Structural change = a YAML diff.** That is the core value of this plugin.
@@ -27,7 +27,7 @@ From that inventory it deterministically generates three artifacts: a reviewable
 
 Five real plugins, visualized by cutaway itself (`--lang en`).
 The last two come from Anthropic's official plugin directory.
-The PNGs are rendered locally from the .excalidraw files (duet's is a screenshot of its HTML map).
+The PNGs are rendered from the .excalidraw files with `scripts/render-png.sh` (Excalidraw CLI, `--scale 2`); duet's is a screenshot of its HTML map.
 Japanese versions of every example live in [docs/examples/ja/](docs/examples/ja/).
 
 ### meiseki (one skill + a PostToolUse hook)
@@ -84,6 +84,9 @@ Details: `skills/visualize-plugin/references/agent-plugins-dialect.md`
 
 - Node.js v18+ (elkjs / js-yaml; run `npm ci` in `scripts/` once)
 - uv (runs extract.py; PyYAML resolves via inline script deps)
+- Optional: PNG output uses `@excalidraw/cli` via `npx` (no install), needs Node 22+
+  and an installed Chrome/Edge/Chromium/Firefox; the first CJK render downloads a font.
+  Releases younger than 7 days are blocked by `scripts/.npmrc` (`min-release-age=7`).
 
 ### As a Claude Code plugin
 
@@ -150,6 +153,7 @@ node convert.js ../../../structures/structure-<name>.yaml -o ../../../out/<name>
 node convert.js ../../../structures/structure-<name>.yaml -o ../../../out/<name>.html
 node validate.js ../../../out/<name>.excalidraw
 node validate.js ../../../out/<name>.html --yaml-source ../../../structures/structure-<name>.yaml
+bash render-png.sh ../../../out/<name>.excalidraw ../../../out/<name>.png   # optional: PNG via Excalidraw CLI
 ```
 
 See `skills/visualize-plugin/SKILL.md` for the full skill-driven workflow.

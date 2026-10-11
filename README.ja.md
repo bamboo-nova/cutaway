@@ -10,7 +10,7 @@ Claude Code プラグイン／Agent Plugins 1.0 の構造を棚卸しするプ�
 ```
 [Layer 1: 抽出]  プラグインソース ──(extract.py: dirscan+manifest+SKILL.md精読)──▶
 [Layer 2: 正本]  structures/structure-<plugin>.yaml（plugin-structure/v1.1、人がレビュー）──▶
-[Layer 3: 描画]  convert.js（ELK自動レイアウト）──▶ out/<plugin>.excalidraw（excalidraw.com で微調整）＋ out/<plugin>.html（ブラウザで閲覧）
+[Layer 3: 描画]  convert.js（ELK自動レイアウト）──▶ out/<plugin>.excalidraw（excalidraw.com で微調整）＋ out/<plugin>.html（ブラウザで閲覧）＋ out/<plugin>.png（任意、Excalidraw CLI）
 ```
 
 - **構造変更＝YAML差分**としてレビューできることが核心価値。
@@ -25,7 +25,7 @@ Claude Code プラグイン／Agent Plugins 1.0 の構造を棚卸しするプ�
 
 cutaway 自身で 5 つの実プラグインを可視化した例（`--lang ja`）。
 後半 2 つは Anthropic の公式プラグインディレクトリから取った。
-PNG は .excalidraw ファイルからローカルで描画したもの（duet のみ HTML 構成図のスクリーンショット）。
+PNG は `scripts/render-png.sh` で .excalidraw ファイルから描画したもの（Excalidraw CLI、`--scale 2`）。duet のみ HTML 構成図のスクリーンショット。
 全例の英語版は [docs/examples/en/](docs/examples/en/) にある。
 
 ### meiseki（スキル 1 ＋ PostToolUse フック構成）
@@ -82,6 +82,9 @@ HTML 構成図では、フローの上に複数の利用シナリオ（`example_
 
 - Node.js v18+（elkjs / js-yaml。初回に `scripts/` で `npm ci`）
 - uv（extract.py の実行に使用。PyYAML は inline 依存で自動解決）
+- 任意: PNG 出力は `@excalidraw/cli` を `npx` 経由で使う（インストール不要）。Node 22+ と
+  インストール済みの Chrome/Edge/Chromium/Firefox が必要。初回の CJK 描画ではフォントをダウンロードする。
+  公開から 7 日未満のリリースは `scripts/.npmrc`（`min-release-age=7`）で取得が止まる。
 
 ### Claude Code プラグインとして使う
 
@@ -144,6 +147,7 @@ node convert.js ../../../structures/structure-<name>.yaml -o ../../../out/<name>
 node convert.js ../../../structures/structure-<name>.yaml -o ../../../out/<name>.html
 node validate.js ../../../out/<name>.excalidraw
 node validate.js ../../../out/<name>.html --yaml-source ../../../structures/structure-<name>.yaml
+bash render-png.sh ../../../out/<name>.excalidraw ../../../out/<name>.png   # 任意: Excalidraw CLI で PNG
 ```
 
 スキル経由の詳細ワークフローは `skills/visualize-plugin/SKILL.md` を参照。
